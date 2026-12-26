@@ -17,6 +17,8 @@ Works with Canon, Nikon, Sony and Fujifilm raw files, and JPEGs from any camera.
 - **Raw data when it helps:** small corrections use the camera's JPEG, which is fast. Blown highlights, dark shadows and big changes use the sensor data, starting from a close match to the camera's own colours and lens straightening.
 - **Exports:** JPEGs in a zip, with resizing, Instagram shapes, borders, renaming and watermarks.
 
+The start page has two sets of sample photos: nine small JPEGs, and three Canon raw files (67 MB). The raw samples had their GPS location and serial numbers removed.
+
 Reads CR2, CR3, NEF, ARW, RAF and JPEG. Use a current version of Chrome, Edge, Firefox or Safari, ideally on a computer.
 
 ## Limits
@@ -30,7 +32,7 @@ Reads CR2, CR3, NEF, ARW, RAF and JPEG. Use a current version of Chrome, Edge, F
 - Raw files the decoder can't read, such as Nikon's High Efficiency format, fall back to the camera's JPEG. Canon HDR PQ and older CRW files don't load.
 - Very large batches depend on your computer's memory. It has been tested with 60 raw files of 24 megapixels.
 
-Raw editing has been tested with at least one file from each of these: Canon 40D, 5D Mark II, M50, R3 and R8; Nikon D90, D300, D3S, D4, D800E, D810 and D5100; Sony NEX-5N, NEX-7, A5000, A7 III and A7 IV; Fujifilm X-E1 and X-E2. Others may work but haven't been checked.
+Raw editing has been tested with at least one file from each of these: Canon 40D, 5D Mark II, 7D Mark II, M50, R3 and R8; Nikon D90, D300, D3S, D4, D800E, D810 and D5100; Sony NEX-5N, NEX-7, A5000, A7 III and A7 IV; Fujifilm X-E1 and X-E2. Others may work but haven't been checked.
 
 ## Privacy
 

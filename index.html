@@ -7,41 +7,41 @@
 <link rel="canonical" href="https://dk-lee-sk.github.io/stripmark/"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:title" content="Stripmark: your best photos, picked, edited and ready to send"><meta property="og:description" content="Say how many photos to keep. Stripmark picks your best, evens out the light and saves finished JPEGs. Canon, Nikon, Sony and Fujifilm raw files. Free, nothing to install, and photos stay on your computer."><meta property="og:url" content="https://dk-lee-sk.github.io/stripmark/"><meta property="og:image" content="https://dk-lee-sk.github.io/stripmark/social.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <style>
-@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(vendor/fonts/barlow-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(vendor/fonts/barlow-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(vendor/fonts/barlow-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Barlow Condensed";font-weight:500;font-display:swap;src:url(vendor/fonts/barlow-condensed-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(vendor/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(vendor/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(vendor/fonts/archivo-latin-wdth-normal.woff2) format("woff2")}
 </style>
 <style>
-:root{color-scheme:dark;--bg:#202020;--film:#0b0b0b;--panel:#2b2b2b;--ctl:#383838;--line:#474747;--ink:#f4f4f2;--dim:#b8b8b3;--red:#ff4a36;--cond:"Barlow Condensed",Barlow,"Arial Narrow",sans-serif}
+/* Two lightings: the start page and instructions are a light table; the work area is neutral grey so colours can be judged. Red only ever means "picked". */
+:root{--bg:#e4eaed;--bar:#e4eaed;--film:#121314;--panel:#f3f6f7;--ctl:#fff;--hov:#f0f4f6;--edge:#8d999f;--line:#b7c2c8;--ink:#14181a;--dim:#475157;--pri:#14181a;--prit:#fff;--red:#e2321f;color-scheme:light;
+--body:Archivo,system-ui,sans-serif}
+body.dim{--bg:#4a4a4a;--bar:#262626;--film:#141414;--panel:#262626;--ctl:#3d3d3d;--hov:#4d4d4d;--edge:#5c5c5c;--line:#454545;--ink:#f4f4f4;--dim:#c2c2c2;--pri:#f4f4f4;--prit:#141414;--red:#ff4a36;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
-button,select,input[type=text]{font:500 15px/1.1 Barlow,system-ui,sans-serif;color:var(--ink);background:var(--ctl);border:1px solid transparent;border-radius:4px;min-height:40px;padding:0 12px}
-input[type=text],select{font-size:16px;border-color:var(--line);width:100%}
-button{cursor:pointer}button:hover:not(:disabled),select:hover{background:#464646}
-button:disabled,select:disabled,input:disabled{opacity:.42;cursor:default}
-button[aria-pressed=true]{background:var(--ink);color:#161616}
-.go,.go:hover:not(:disabled),button.pk[aria-pressed=true]{background:var(--red);color:#1a0400;font-weight:600}
-:focus-visible{outline:3px solid #fff;outline-offset:1px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;transition:background-color .35s}
+button,select,input[type=text]{font:500 15px/1.1 var(--body);color:var(--ink);background:var(--ctl);border:1px solid var(--edge);border-radius:3px;min-height:40px;padding:0 13px}
+input[type=text],select{font-size:16px;width:100%}select{padding:0 8px}
+button{cursor:pointer}button:hover:not(:disabled),select:hover:not(:disabled){background:var(--hov)}
+button:disabled,select:disabled,input:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bar)}
+.go,.go:hover:not(:disabled){background:var(--pri);border-color:var(--pri);color:var(--prit);font-weight:600}
+button.pk[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#1a0400;font-weight:600}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 [hidden]{display:none!important}
-input[type=checkbox]{width:20px;height:20px;accent-color:var(--red);margin:0;flex:none}
-input[type=range]{accent-color:var(--red);width:100%;margin:0}
-h1,h2,h3{font-family:var(--cond);line-height:1.08;margin:0}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--pri);margin:0;flex:none}
+input[type=range]{accent-color:var(--pri);width:100%;margin:0}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 @media(pointer:coarse){button,select,input[type=text]{min-height:44px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
 <style>
-header{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px 16px;background:var(--film)}
-header h1{font-size:23px;font-weight:700}
-nav{display:flex;gap:4px}
-nav button{background:none;border-radius:0;border-bottom:3px solid transparent;padding:0 6px}
-nav button[aria-selected=true]{border-bottom-color:var(--red)}nav button:hover:not(:disabled){background:none;border-bottom-color:#777}
-#count{flex:1 1 90px;color:var(--dim);font-size:15px}
+header{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;padding:8px 20px;background:var(--bar);min-height:58px}
+body:not(.dim) header{padding-inline:clamp(16px,4vw,56px)}
+header h1{font:700 expanded 20px/1 var(--body);letter-spacing:-.01em}
+nav{display:flex;gap:16px}
+nav button,nav button:hover:not(:disabled){background:none;border:0;border-radius:0;padding:0;box-shadow:none;color:var(--dim)}
+nav button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -2px var(--ink)}nav button:hover:not(:disabled){color:var(--ink)}
+#count{flex:1 1 90px;color:var(--dim);font-size:15px;font-variant-numeric:tabular-nums}
 </style>
 <header><h1>Stripmark</h1><nav role="tablist"><button role="tab" id="t-photos" aria-selected="true" aria-controls="photos">Photos</button><button role="tab" id="t-guide" aria-selected="false" aria-controls="guide">Instructions</button></nav>
 <div id="count" aria-live="polite"></div><div class="row"><button id="undo" hidden>Undo</button><button id="more" hidden>Add photos</button><button id="exp" class="go" hidden>Export</button></div></header>
@@ -49,69 +49,108 @@ nav button[aria-selected=true]{border-bottom-color:var(--red)}nav button:hover:n
 <main id="photos" role="tabpanel" aria-labelledby="t-photos">
 <style>
 #photos{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);overflow:hidden}
-#photos.on{grid-template-columns:minmax(0,1fr) 316px}
-#empty{overflow-y:auto}
-#drop{min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,4vh,44px);padding:clamp(16px,3vh,36px) 0;overflow:hidden}
-#drop.over{box-shadow:inset 0 0 0 4px var(--red)}
-.neg{background:var(--film);width:max(108%,860px);margin-left:-3%;transform:rotate(-1.6deg);padding:9px 0}
-.neg::before,.neg::after{content:"";display:block;height:11px;background:repeating-linear-gradient(90deg,transparent 0 15px,var(--bg) 15px 31px)}
-.neg>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;padding:9px 0}
-.neg figure{margin:0;position:relative;aspect-ratio:3/2;background:#333}
-.neg img{width:100%;height:100%;object-fit:cover;display:block}
-.neg svg,.fr svg{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);overflow:visible;pointer-events:none}
-.ask{text-align:center;padding:0 16px}
-.ask h2{font-size:clamp(36px,6vw,60px);font-weight:700;margin-bottom:10px}
-.ask p{margin:0 auto 20px;max-width:58ch;color:var(--dim)}.ask .row{justify-content:center}.ask button{min-height:48px;padding:0 20px;font-size:17px}
-.ask small{display:block;margin-top:16px;font-size:13px;color:var(--dim)}.ask a,#guide a{color:var(--ink)}
+#photos.on{grid-template-columns:minmax(0,1fr) 324px}
+#empty{overflow:hidden auto}
+#drop{--pad:clamp(16px,4vw,56px);padding-bottom:40px}
+#drop.over{box-shadow:inset 0 0 0 6px var(--ink)}
+.top{padding:clamp(14px,3.4vh,40px) var(--pad) clamp(16px,2.6vh,28px);display:grid;gap:clamp(14px,2.4vh,24px)}
+#empty .say{display:flex;flex-wrap:wrap;align-items:center;gap:.08em .26em;font:720 semi-expanded clamp(42px,8.1vw,118px)/1 var(--body);letter-spacing:-.035em}
+.num{position:relative;display:inline-block;width:1.32em;height:1.2em}
+.num input{all:unset;box-sizing:border-box;position:absolute;inset:0;width:100%;text-align:center;font:inherit;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--ink);cursor:text;appearance:textfield;-moz-appearance:textfield}
+.num input::-webkit-inner-spin-button{display:none}.num input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.num svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.stp{display:grid;gap:5px;letter-spacing:0}.stp button{width:46px;min-height:40px;padding:0;font:500 22px/1 var(--body)}
+.lead{display:grid;grid-template-columns:minmax(0,64ch) auto;gap:14px 40px;align-items:center;justify-content:space-between}
+.lead p{margin:0;font-size:clamp(16px,1.35vw,19px);line-height:1.45}.lead button{min-height:52px;padding:0 24px;font-size:17px}
+/* film */
+.film{background:var(--film);width:calc(100% + 24px);margin:0 -12px;padding:7px 0}
+.film+.film{margin-top:clamp(8px,1.6vh,16px)}.film:nth-child(1){transform:rotate(-.45deg)}.film:nth-child(2){transform:rotate(.3deg)}
+.film::before,.film::after{content:"";display:block;height:10px;background:repeating-linear-gradient(90deg,transparent 0 12px,var(--bg) 12px 27px)}
+.film>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:8px 20px}
+.film figure{margin:0;position:relative;container-type:inline-size;aspect-ratio:3/2;background:#2a2a2a}
+.film img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .2s}
+.film figure:not(.on) img{opacity:.42}
+.film svg,.fr svg{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);overflow:visible;pointer-events:none}
+/* ring length is about three frame widths */
+.film svg{opacity:0}.film .on svg{opacity:1}
+.film path{stroke-dasharray:310cqw;stroke-dashoffset:310cqw}.film .on path{stroke-dashoffset:0;transition:stroke-dashoffset .55s ease-out}
+.try{padding:20px var(--pad) 0;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.try p{margin:0 6px 0 0;color:var(--dim)}
+#dl{flex:1 1 100%;color:var(--ink)}#dl:empty{display:none}
+/* below the first screen */
+.raw{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,4vw,64px);align-items:center;padding:clamp(56px,10vh,110px) var(--pad) 0}
+#empty h2{font:700 semi-expanded clamp(28px,3.4vw,46px)/1.08 var(--body);letter-spacing:-.025em}
+.raw p{margin:16px 0 0;max-width:48ch;font-size:17px}
+.ba{position:relative;aspect-ratio:1260/788;margin:0;overflow:hidden;background:#999;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ba img+img{clip-path:inset(0 0 0 var(--x,50%))}
+.ba::after{content:"";position:absolute;inset:0 auto 0 var(--x,50%);width:3px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px #0006;pointer-events:none}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:1}.ba:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.ba figcaption{position:absolute;bottom:10px;padding:4px 9px;background:#000c;color:#fff;font-size:14px;line-height:1.3;pointer-events:none}.ba figcaption.l{left:10px}.ba figcaption.r{right:10px}
+.facts{margin:clamp(56px,10vh,110px) var(--pad) 0;display:grid;border-bottom:1px solid var(--line)}
+.facts div,.know div{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,3fr);gap:4px 32px;padding:16px 0;border-top:1px solid var(--line)}
+.facts dt,.know h3{font:650 17px/1.45 var(--body)}.facts dd{margin:0;max-width:70ch}
+#empty small{display:block;padding:20px var(--pad) 0;font-size:14px;color:var(--dim);max-width:110ch}#empty a,#guide a{color:var(--ink)}
+@media(max-width:900px){.lead{grid-template-columns:minmax(0,1fr)}.raw{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){#empty .say{font-size:clamp(40px,13.6vw,72px);font-stretch:normal}.stp{grid-auto-flow:column}.stp button{min-height:46px}.film>div{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.lead .row button,.try button{flex:1 1 auto}.facts div,.know div{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="empty"><div id="drop"><div class="neg" aria-hidden="true"><div id="hero"></div></div>
-<div class="ask"><h2>Drop your photos here</h2><p>Say how many you want to keep. Stripmark picks the best, evens out the light and saves finished JPEGs. Works with Canon, Nikon, Sony and Fujifilm raw files, and with JPEGs. Everything runs in this browser and your photos are not uploaded.</p><p id="old" hidden style="color:#fff">This browser is too old for the tool. Please use a current version of Chrome, Edge, Firefox or Safari.</p>
-<div class="row"><button class="go" id="pickf">Choose files</button><button id="pickd">Choose a folder</button><button id="demo">Try sample photos</button></div>
-<small>Sample photos: Stefan van der Walt, Rachel Michetti and SpaceX (public domain), danielbuechele and vultilion (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped).</small></div></div></section>
+<section id="empty"><div id="drop">
+<div class="top"><h2 class="say"><label for="h-n">Keep your best</label><span class="num"><input type="number" id="h-n" min="1" max="12" value="4" inputmode="numeric" aria-describedby="h-s"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M7 50C3 18 38 2 66 4c32 3 34 40 27 65-8 27-68 34-82 8C2 58 9 20 46 5" fill="none" stroke="#e2321f" stroke-width="6" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></span><span class="stp"><button id="h-up" aria-label="One more">+</button><button id="h-dn" aria-label="One fewer">−</button></span></h2>
+<div class="lead"><p>Drop in a shoot and type a number. Stripmark circles the strongest frames, evens out the light and saves finished JPEGs. Everything runs in this browser and your photos are not uploaded.<br><strong id="old" hidden>This browser is too old for the tool. Please use a current version of Chrome, Edge, Firefox or Safari.</strong></p>
+<div class="row"><button class="go" id="pickf">Choose photos</button><button id="pickd">Choose a folder</button></div></div></div>
+<div id="hero" role="img" aria-label="Twelve photos on two strips of film. Red rings mark the ones Stripmark would keep."></div>
+<div class="try"><p>No shoot to hand?</p><button id="demo">Try 9 JPEGs (under 1 MB)</button><button id="demor">Try 3 raw files (67 MB)</button><span id="dl" role="status"></span></div>
+<section class="raw"><figure class="ba" id="ba"><img src="samples/snow-jpeg.jpg" alt="Snowy steps under a red shrine gate, edited from the camera JPEG. The snow looks almost flat."><img src="samples/snow-raw.jpg" alt="The same steps edited from raw data. Footprints and ridges show in the snow."><input type="range" id="ba-r" min="0" max="100" value="50" aria-label="Slide between the camera JPEG and raw data"><figcaption class="l">Camera JPEG</figcaption><figcaption class="r">Raw data</figcaption></figure>
+<div><h2>The footprints were in the raw file</h2><p>Both halves have the same edit. The camera’s JPEG had already flattened the snow, so there was nothing left to bring out. Stripmark switches to raw data when a photo needs it.</p></div></section>
+<dl class="facts"><div><dt>Opens</dt><dd>Raw files from Canon (CR2, CR3), Nikon (NEF), Sony (ARW) and Fujifilm (RAF), and JPEGs from any camera.</dd></div><div><dt>Works best on</dt><dd>A computer with a current version of Chrome, Edge, Firefox or Safari.</dd></div><div><dt>Costs</dt><dd>Nothing. There is no account and nothing to install.</dd></div><div><dt>Leaves out</dt><dd>Masks, spot removal and layers. Keep Lightroom or Photoshop for those.</dd></div></dl>
+<small>Winter photos by DK Lee. Other sample photos by Stefan van der Walt, Rachel Michetti and SpaceX (public domain), danielbuechele and vultilion (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped).</small></div></section>
 <input type="file" id="ff" multiple hidden accept=".cr2,.cr3,.nef,.arw,.raf,.jpg,.jpeg,.CR2,.CR3,.NEF,.ARW,.RAF,.JPG"><input type="file" id="fd" webkitdirectory hidden>
 
 <style>
 #work{display:grid;grid-template-rows:auto minmax(0,1fr);position:relative}
-#bar{position:absolute;inset:0 0 auto;height:4px;z-index:4;background:#000}#bar i{display:block;height:100%;width:0;background:var(--red)}
-#tools{padding:10px 16px;display:grid;gap:10px;border-bottom:1px solid #000}
+#bar{position:absolute;inset:0 0 auto;height:4px;z-index:4;background:#000}#bar i{display:block;height:100%;width:0;background:var(--ink)}
+#tools{padding:4px 20px 12px;display:grid;gap:12px;background:var(--bar)}
 #tools label{font-size:14px;color:var(--dim);display:grid;gap:3px;flex:1 1 150px}
 #tools .in{display:flex;gap:8px;align-items:center;flex:0 0 auto;color:var(--ink);font-size:15px;min-height:40px}
-#tools .f{flex:0 1 190px}#tools .sp{flex:1 1 0}
-#tools .goal{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#tools .goal label{display:block;flex:none;font:600 20px/1 var(--cond);color:var(--ink);margin-right:4px}.goal span{color:var(--dim);margin:0 6px 0 2px}.goal button{padding:0 14px}
-input[type=number]{font:600 20px/1 Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:#000;border:2px solid var(--red);border-radius:4px;min-height:40px;width:84px;text-align:center;appearance:textfield;-moz-appearance:textfield}input[type=number]::-webkit-inner-spin-button{display:none}input[type=number]::placeholder{color:var(--dim);font-weight:500;opacity:1}
-.lrn{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;flex:1 1 100%}.lrn p{margin:0;font-size:14px;color:var(--dim);flex:0 1 auto}#note button{min-height:32px;font-size:14px;margin-left:4px}
-#rules{border-top:1px solid var(--line);padding-top:10px;align-items:end!important}
+#tools .f{flex:0 1 150px}#tools .sp{flex:1 1 0}
+#tools .goal{display:flex;gap:6px;align-items:center;margin-right:12px}#tools .goal label{display:block;flex:none;font:700 semi-expanded 20px/1 var(--body);letter-spacing:-.01em;color:var(--ink);margin-right:6px}.goal span{color:var(--dim);margin:0 6px 0 4px;white-space:nowrap}.goal button{padding:0 14px}
+#s-goal{font:650 20px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--ink);background:#111;border:2px solid var(--red);border-radius:3px;min-height:40px;width:82px;text-align:center;appearance:textfield;-moz-appearance:textfield}#s-goal::-webkit-inner-spin-button{display:none}#s-goal::placeholder{color:var(--dim);font-weight:500;opacity:1}
+/* filters with counts read as one control */
+#flt{display:flex;flex-wrap:wrap}#flt button{border-radius:0;margin-left:-1px;padding:0 12px}#flt button:first-child{border-radius:3px 0 0 3px;margin-left:0}#flt button:last-child{border-radius:0 3px 3px 0}
+#flt b{font-weight:400;margin-left:6px;font-variant-numeric:tabular-nums;opacity:.75}
+.lrn{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;flex:1 1 60%}.brk{flex:1 1 100%}.lrn p{margin:0;font-size:14px;color:var(--dim);flex:0 1 auto}
+#rules{border-top:1px solid var(--line);padding-top:12px;align-items:end!important}
 #gridv{overflow-y:auto;position:relative}
-#note{margin:0;padding:10px 16px 0;color:var(--dim);font-size:15px}
-#sheet{--s:210px;display:flex;flex-wrap:wrap;gap:14px;padding:12px 16px 90px;align-items:flex-start}
-.strip{background:var(--film);padding:8px;max-width:100%}
-.strip>p{margin:0 0 6px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font:500 16px/1.2 var(--cond);color:var(--dim)}
+#note{margin:0;padding:12px 20px 0;color:#e2e2e2;font-size:15px}
+#sheet{--s:210px;display:flex;flex-wrap:wrap;gap:16px;padding:12px 20px 90px;align-items:flex-start}
+.strip{background:var(--film);padding:10px;max-width:100%}
+.strip>p{margin:0 0 8px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:14px;line-height:1.2;color:var(--dim)}
 .strip>p span{margin-right:auto}.strip>p button{min-height:32px;padding:0 10px;font-size:14px}
-.strip>div{display:flex;flex-wrap:wrap;gap:8px}
+.strip>div{display:flex;flex-wrap:wrap;gap:10px}
 .fr{position:relative;width:min(var(--s),calc(100vw - 48px))}
-.fr .im{display:grid;place-items:center;width:100%;aspect-ratio:4/3;padding:0;border:0;background:#000!important;border-radius:0;position:relative}
+.fr .im{display:grid;place-items:center;width:100%;aspect-ratio:3/2;padding:0;border:0;background:#000!important;border-radius:0;position:relative}
 .fr canvas{max-width:100%;max-height:100%;position:absolute;inset:0;margin:auto;display:block;transition:opacity .15s}
-.fr.no canvas{opacity:.36}.fr.no:hover canvas{opacity:.75}
+.fr.no canvas{opacity:.38}.fr.no:hover canvas{opacity:.8}
 .fr svg{opacity:0}.fr.yes svg{opacity:1}
 .fr.sel .im{outline:4px solid #fff;outline-offset:-1px}
-.fr .ck{position:absolute;left:0;top:0;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;z-index:1}
+.fr .ck{position:absolute;left:0;top:0;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;z-index:1;opacity:0}.fr:hover .ck,.fr .ck:focus-within,.fr.sel .ck,.any .ck{opacity:1}
 .fr .ck input{width:22px;height:22px;box-shadow:0 0 0 2px #0008}
-.cap{display:flex;gap:6px;justify-content:space-between;padding-top:6px}
-.cap b{font:600 16px/1.2 var(--cond);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cap span{font-size:13px;line-height:1.25;color:var(--dim);display:block;min-height:33px}.cap i{font-style:normal;color:var(--ink);letter-spacing:1px}
-.cap button{flex:none;padding:0 10px}
-@media(max-width:520px){#sheet{--s:calc((100vw - 58px)/2)!important}.cap{display:block}.cap button{width:100%;margin-top:4px}}
+.cap{display:flex;gap:8px;justify-content:space-between;align-items:flex-start;padding-top:8px}
+.cap b{font:600 condensed 16px/1.2 var(--body);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cap span{font-size:13px;line-height:1.3;color:var(--dim);display:block;min-height:34px}.cap i{font-style:normal;color:var(--ink);letter-spacing:1px}
+.cap button{flex:none;padding:0 11px;min-height:34px}.cap button[aria-pressed=false]{background:none}
+@media(hover:none){.fr .ck{opacity:1}}
+@media(max-width:620px){header,#tools{padding-inline:14px}body.dim #count{display:none}body.dim header{gap:4px 14px;padding-block:6px}body.dim header .row{flex-wrap:nowrap;margin-left:auto}#tools{gap:8px;padding-bottom:8px}#tools>.row:not(#rules){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#tools .row>*,#flt{flex:none!important;flex-wrap:nowrap}#tools .sp{display:none}#tools .f{width:130px}#tools .goal label{font-size:17px}#s-goal{width:64px}#sheet{--s:calc((100vw - 62px)/2)!important;padding-inline:14px}.cap{display:block}.cap button{width:100%;margin-top:6px;min-height:40px}}
 </style>
 <section id="work" hidden><div id="bar" role="progressbar" aria-label="Reading photos"><i></i></div>
 <div id="tools"><div class="row"><div class="goal"><label for="s-goal">Keep my best</label><button id="g-dn" aria-label="Keep one fewer">−</button><input type="number" id="s-goal" min="1" inputmode="numeric" placeholder="auto"><button id="g-up" aria-label="Keep one more">+</button><span id="g-of"></span><button id="g-x" hidden>Auto</button></div><span class="sp"></span>
-<label class="f"><select id="s-show" aria-label="Show"><option value="all">All photos</option><option value="yes">Picked</option><option value="near">Just missed</option><option value="no">Not picked</option><option value="eyes">Eyes may be closed</option><option value="s1">1 star and up</option><option value="s3">3 stars and up</option><option value="s5">5 stars</option><option value="edit">Edited one by one</option><option value="raw">Using raw data</option></select></label>
-<button id="b-all">Select all</button><button id="b-face">Compare faces</button><button id="b-cmp">Compare</button><button id="b-rules" aria-expanded="false" aria-controls="rules">More</button></div>
+<button id="b-pk" hidden>Pick</button><button id="b-dr" hidden>Drop</button><button id="b-cmp">Compare</button><button id="b-face">Compare faces</button><button id="b-all">Select all</button></div>
+<div class="row"><div id="flt" role="group" aria-label="Show"><button data-f="all">All<b></b></button><button data-f="yes">Picked<b></b></button><button data-f="near">Just missed<b></b></button><button data-f="no">Not picked<b></b></button><button data-f="eyes">Eyes closed?<b></b></button></div>
+<label class="f"><select id="s-show" aria-label="More filters"><option value="all">More filters</option><option value="yes" hidden>Picked</option><option value="near" hidden>Just missed</option><option value="no" hidden>Not picked</option><option value="eyes" hidden>Eyes closed?</option><option value="s1">1 star and up</option><option value="s3">3 stars and up</option><option value="s5">5 stars</option><option value="edit">Edited one by one</option><option value="raw">Using raw data</option></select></label><span class="sp"></span><button id="b-rules" aria-expanded="false" aria-controls="rules">Settings</button></div>
 <div class="row" id="rules" hidden>
 <label>Group shots that are<select id="s-sim"><option value="0">Nearly identical</option><option value="1">Similar</option><option value="2">Loosely similar</option></select></label>
 <label>On auto, keep from each group<select id="s-keep"><option value="1">Best 1</option><option value="2">Best 2</option><option value="3">Best 3</option><option value="99">All that pass</option></select></label>
 <label>Leave out weak photos<select id="s-bar"><option value="0">Never</option><option value="1">Clearly blurred or badly exposed</option><option value="2">Strict</option></select></label>
 <label>Thumbnail size<input type="range" id="s-size" min="130" max="420" step="10"></label>
-<label class="in"><input type="checkbox" id="s-eyes">Check faces and eyes</label>
+<span class="brk"></span><label class="in"><input type="checkbox" id="s-eyes">Check faces and eyes</label>
 <label class="in"><input type="checkbox" id="s-even">Even out brightness across the shoot</label>
 <div class="lrn"><label class="in"><input type="checkbox" id="s-learn">Learn from my changes</label><p id="s-learnt"></p><button id="unlearn">Forget</button></div>
 <button id="clear">Clear my picks and edits</button></div></div>
@@ -120,23 +159,23 @@ input[type=number]{font:600 20px/1 Barlow,system-ui,sans-serif;font-variant-nume
 <style>
 #onev,#cmpv,#facev{position:absolute;inset:0;z-index:3;background:var(--bg);display:grid}
 #onev{grid-template-rows:auto minmax(0,1fr) auto auto}
-.vb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px}
-.vb b{font:600 20px/1 var(--cond);flex:1 1 90px;overflow:hidden;text-overflow:ellipsis}
-.stage{position:relative;overflow:hidden;background:#161616;touch-action:none;cursor:zoom-in}
+.vb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 14px;background:var(--bar)}
+.vb b{font:600 17px/1.1 var(--body);flex:1 1 90px;overflow:hidden;text-overflow:ellipsis;margin-left:8px}
+.stage{position:relative;overflow:hidden;background:#4a4a4a;touch-action:none;cursor:zoom-in}
 .stage canvas{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%}
 .stage.z{cursor:grab}.stage.wb{cursor:crosshair}
-.busy{position:absolute;left:12px;bottom:10px;background:#000c;padding:4px 10px;font-size:14px;margin:0}
-.stars{display:flex}.stars button{background:none;padding:0;width:30px;font-size:20px;color:#777}.stars button.on{color:var(--ink)}
-#reel{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:var(--film)}
+.busy{position:absolute;left:12px;bottom:10px;background:#000c;color:#fff;padding:4px 10px;font-size:14px;margin:0}
+.stars{display:flex}.stars button,.stars button:hover:not(:disabled){background:none;border:0;padding:0;width:32px;font-size:20px;color:#8a8a8a}.stars button.on{color:var(--ink)}
+#reel{display:flex;gap:6px;overflow-x:auto;padding:8px 14px;background:var(--film)}
 #reel button{flex:none;padding:2px;height:70px;background:none;border:2px solid transparent;border-radius:0}
 #reel button[aria-current=true]{border-color:#fff}#reel canvas{height:62px;width:auto;display:block}#reel .no canvas{opacity:.4}
 #cmpv{grid-template-rows:auto minmax(0,1fr)}
 #cells{display:grid;gap:6px;grid-auto-rows:minmax(0,1fr);grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
 .cell{display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--film)}.cell.cur{outline:2px solid #fff;outline-offset:-2px}
-#facev{grid-template-rows:auto minmax(0,1fr)}.ftw{overflow:auto;padding:0 12px 20px}#f-tab{border-collapse:separate;border-spacing:6px}
-#f-tab th{position:sticky;top:0;z-index:1;background:var(--bg);padding:6px 0;text-align:left;vertical-align:bottom;width:172px;min-width:172px}#f-tab th b{display:block;font:600 15px/1.2 var(--cond);margin-top:7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:172px}#f-tab th span{font:400 13px/1.25 Barlow,sans-serif;color:var(--dim);display:block;min-height:33px}#f-tab th button{width:100%}
-#f-tab td{padding:0;vertical-align:top;background:var(--film)}#f-tab td button{display:block;width:100%;padding:0 0 6px;border:0;border-radius:0;background:none;text-align:left;cursor:zoom-in}#f-tab td canvas{width:100%;aspect-ratio:1;display:block;background:#111}#f-tab td span{display:block;padding:6px 8px 0;font-size:14px;line-height:1.2;color:var(--dim)}#f-tab td.bad span{color:#ff9384}#f-tab td.on{outline:3px solid var(--red)}#f-tab td p{margin:0;padding:12px 8px;color:var(--dim);font-size:14px}
-@media(max-width:560px){#cells{grid-template-columns:minmax(0,1fr)}}
+#facev{grid-template-rows:auto minmax(0,1fr)}.ftw{overflow:auto;padding:0 14px 20px}#f-tab{border-collapse:separate;border-spacing:6px}
+#f-tab th{position:sticky;top:0;z-index:1;background:var(--bg);padding:8px 0 6px;text-align:left;vertical-align:bottom;width:172px;min-width:172px}#f-tab th b{display:block;font:600 condensed 15px/1.2 var(--body);margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:172px}#f-tab th span{font:400 13px/1.3 var(--body);color:#e2e2e2;display:block;min-height:34px}#f-tab th button{width:100%}
+#f-tab td{padding:0;vertical-align:top;background:var(--film)}#f-tab td button{display:block;width:100%;padding:0 0 7px;border:0;border-radius:0;background:none;text-align:left;cursor:zoom-in}#f-tab td canvas{width:100%;aspect-ratio:1;display:block;background:#111}#f-tab td span{display:block;padding:7px 9px 0;font-size:14px;line-height:1.2;color:var(--dim)}#f-tab td.bad span{color:#f3c04d}#f-tab td.on{outline:3px solid var(--red)}#f-tab td p{margin:0;padding:12px 9px;color:var(--dim);font-size:14px}
+@media(max-width:620px){#cells{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div id="onev" hidden><div class="vb"><button id="e-back">All photos</button><b id="e-name"></b><button id="e-prev" aria-label="Previous photo">‹ Prev</button><button id="e-next" aria-label="Next photo">Next ›</button><button id="e-pick" class="pk"></button></div>
 <div class="stage" id="stage"><canvas id="e-cv"></canvas><p class="busy" id="busy" hidden>Loading</p></div>
@@ -147,23 +186,23 @@ input[type=number]{font:600 20px/1 Barlow,system-ui,sans-serif;font-variant-nume
 </section>
 
 <style>
-#pan{overflow-y:auto;background:var(--panel);padding:0 14px 40px;border-left:1px solid #000}
-#pan>.hd{position:sticky;top:0;z-index:2;background:var(--panel);padding:12px 14px 8px;margin:0 -14px}
-#pan h2{font-size:21px;font-weight:600;overflow:hidden;text-overflow:ellipsis}#pan .hd p{margin:2px 0 0;font-size:14px;line-height:1.35;color:var(--dim)}
-#hist{width:100%;height:64px;display:block;background:var(--film);margin-top:8px}
-#pan details{border-top:1px solid var(--line)}#pan summary{font:600 19px/1 var(--cond);padding:13px 0;cursor:pointer}
-#pan .bd{padding-bottom:14px;display:grid;gap:8px}
-.sld{display:grid;grid-template-columns:1fr auto;font-size:15px;line-height:1.2}.sld output{color:var(--dim);font-variant-numeric:tabular-nums}.sld input{grid-column:1/-1;height:26px}
-#pan label.in{display:flex;gap:9px;align-items:center;min-height:32px}
-#pan .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}#pan button{padding:6px 8px}
-#pan .main{border-top:1px solid var(--line);padding-top:12px;gap:12px}#pan details h3{font-size:17px;margin-top:10px}#pan details details{border-top:1px solid var(--line);margin-top:6px}#pan details details summary{font-size:17px}#pan summary span{font:400 14px/1 Barlow,sans-serif;color:var(--dim)}#pan .st{display:grid;gap:3px;font-size:14px;color:var(--dim)}
-#pan p.h:empty{display:none}#k-all[hidden]+#k-rst{grid-column:1/-1}#pan p.h{margin:0;font-size:14px;line-height:1.35;color:var(--dim)}
-#looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 6px}
-#looks button{background:none;padding:0;min-height:0;font:500 14px/1.15 var(--cond);text-align:left;border:0;border-radius:0;color:var(--ink);display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
-#looks canvas{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;background:#111;margin-bottom:3px}
-#looks button[aria-pressed=true] canvas{outline:3px solid var(--red)}
+#pan{overflow-y:auto;background:var(--panel);padding:0 18px 40px}
+#pan>.hd{position:sticky;top:0;z-index:2;background:var(--panel);padding:6px 18px 12px;margin:0 -18px}
+#pan h2{font-size:19px;font-weight:650;overflow:hidden;text-overflow:ellipsis}#pan .hd p{margin:4px 0 0;font-size:14px;line-height:1.4;color:var(--dim)}
+#hist{width:100%;height:60px;display:block;background:var(--film);margin-top:10px}
+#pan details{border-top:1px solid var(--line)}#pan summary{font:600 16px/1.1 var(--body);padding:15px 0;cursor:pointer}
+#pan .bd{padding-bottom:16px;display:grid;gap:10px}
+.sld{display:grid;grid-template-columns:1fr auto;font-size:15px;line-height:1.2}.sld output{color:var(--dim);font-variant-numeric:tabular-nums}.sld input{grid-column:1/-1;height:28px}
+#pan label.in{display:flex;gap:10px;align-items:center;min-height:32px}
+#pan .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}#pan button{padding:6px 8px}
+#pan .main{gap:16px}#pan details h3{font-size:15px;font-weight:600;margin-top:12px}#pan details details{border-top:1px solid var(--line);margin-top:6px}#pan details details summary{font-size:15px}#pan summary span{font-weight:400;font-size:14px;color:var(--dim)}#pan .st{display:grid;gap:4px;font-size:14px;color:var(--dim)}
+#pan p.h:empty{display:none}#k-all[hidden]+#k-rst{grid-column:1/-1}#pan p.h{margin:0;font-size:14px;line-height:1.4;color:var(--dim)}
+#looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}
+#looks button{background:none;padding:0;min-height:0;font:500 condensed 14px/1.2 var(--body);text-align:left;border:0;border-radius:0;color:var(--dim);display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
+#looks canvas{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;background:#111;margin-bottom:5px}
+#looks button[aria-pressed=true]{color:var(--ink);font-weight:650}#looks button[aria-pressed=true] canvas{outline:3px solid var(--ink)}
 #mob{display:none}
-@media(max-width:699px){#photos.on{grid-template-columns:minmax(0,1fr)}#pan{position:fixed;inset:auto 0 0;height:46%;z-index:6;border-left:0;border-top:2px solid #000;display:none}#pan.up{display:block}#mob{display:block;position:fixed;right:14px;bottom:14px;z-index:7;box-shadow:0 2px 10px #000}body.up #onev,body.up #cmpv,body.up #facev{bottom:46%}body.up #mob{bottom:calc(46% + 10px)}}
+@media(max-width:760px){#photos.on{grid-template-columns:minmax(0,1fr)}#pan{position:fixed;inset:auto 0 0;height:46%;z-index:6;border-top:2px solid #000;display:none}#pan.up{display:block}#mob{display:block;position:fixed;right:14px;bottom:14px;z-index:7;box-shadow:0 2px 10px #000}body.up #onev,body.up #cmpv,body.up #facev{bottom:46%}body.up #mob{bottom:calc(46% + 10px)}}
 </style>
 <aside id="pan" hidden aria-label="Edit settings"><div class="hd"><h2 id="p-h"></h2><p id="p-s"></p><canvas id="hist" aria-label="Brightness histogram"></canvas></div>
 <fieldset id="fs" style="border:0;padding:0;margin:0">
@@ -184,26 +223,23 @@ input[type=number]{font:600 20px/1 Barlow,system-ui,sans-serif;font-variant-nume
 
 <main id="guide" role="tabpanel" aria-labelledby="t-guide" hidden>
 <style>
-#guide{overflow-y:auto}#guide>div{max-width:1120px;margin:auto;padding:clamp(20px,4vw,44px) 16px 80px;display:grid;gap:48px}
-#guide h2{font-size:clamp(30px,4vw,42px);font-weight:700;margin-bottom:14px}#guide h3{font-size:22px;font-weight:600;margin-bottom:4px}#guide p{margin:0;max-width:68ch}
-#steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px 28px;counter-reset:n}
-#steps li{border-top:4px solid var(--red);padding-top:12px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px 32px}.cards p{color:#d6d6d2}
-dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 36px}dl div{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--line)}dt{font-weight:600}dd{margin:0;color:#d6d6d2}
-kbd{font:600 15px/1.5 Barlow,sans-serif;background:var(--ctl);border-radius:3px;padding:1px 7px}
-@media(max-width:700px){dl div{grid-template-columns:104px 1fr}}
+#guide{overflow-y:auto}#guide>div{padding:clamp(20px,5vh,56px) clamp(16px,4vw,56px) 80px;display:grid;gap:clamp(48px,8vh,84px)}
+#guide h2{font:700 semi-expanded clamp(28px,3.4vw,46px)/1.08 var(--body);letter-spacing:-.025em;margin-bottom:22px}#guide p{margin:0;max-width:70ch}
+#steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px 36px;counter-reset:n}
+#steps li{counter-increment:n}#steps li::before{content:counter(n);display:block;font:700 semi-expanded 60px/1 var(--body);letter-spacing:-.04em;margin-bottom:10px}#steps h3{font-size:19px;font-weight:650;margin-bottom:6px}
+#g-k{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 44px}#g-k div{display:grid;grid-template-columns:122px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--line)}#g-k dt{font-weight:600}#g-k dd{margin:0}
 </style>
 <div>
 <section><h2>From memory card to finished JPEGs</h2><ol id="steps"><li><h3>Drop in a shoot</h3><p>A whole folder is fine. If you shoot raw plus JPEG, the matching JPEG is skipped.</p></li><li><h3>Say how many to keep</h3><p>Type a number in Keep my best. Red rings mark the picks. Leave it on auto to keep the best of each group. Press Pick on any photo to overrule it.</p></li><li><h3>Check the close calls</h3><p>Compare faces lines up each person across similar frames. Just missed shows what nearly made it.</p></li><li><h3>Choose a look and export</h3><p>The panel changes the whole shoot. Tick or open a photo to change only that one. Then save the zip.</p></li></ol></section>
-<section><h2>Good to know</h2><div class="cards"><div><h3>Picks are suggestions</h3><p>They go by focus, exposure, open eyes and variety, not by the moment. Sunglasses, profiles and laughing eyes can fool the eye check. If you pick or drop photos inside a group, Stripmark adapts to you after five changes. You can switch that off or make it forget under More.</p></div><div><h3>When raw data is used</h3><p>Small corrections use the full-size JPEG inside the raw file, which is fast. Raw data takes over for blown highlights, dark shadows and big changes, and for cameras that store only a small JPEG. Above ISO 6400 the camera’s own noise reduction is better, so its JPEG is kept. You can force either one under More controls.</p></div><div><h3>What raw data can’t fix</h3><p>Areas where the sensor itself was full stay white, and very dark areas show noise when lifted. Raw follows the camera’s own colours and lens straightening. In very plain or dark photos the straightening can’t be measured.</p></div><div><h3>Your work is remembered here</h3><p>Picks, stars, edits and what Stripmark has learned stay in this browser. Load the same files again to continue. Your original files are never changed.</p></div></div></section>
+<section><h2>Good to know</h2><div class="know"><div><h3>Picks are suggestions</h3><p>They go by focus, exposure, open eyes and variety, not by the moment. Sunglasses, profiles and laughing eyes can fool the eye check. If you pick or drop photos inside a group, Stripmark adapts to you after five changes. You can switch that off or make it forget under Settings.</p></div><div><h3>When raw data is used</h3><p>Small corrections use the full-size JPEG inside the raw file, which is fast. Raw data takes over for blown highlights, dark shadows and big changes, and for cameras that store only a small JPEG. Above ISO 6400 the camera’s own noise reduction is better, so its JPEG is kept. You can force either one under More controls.</p></div><div><h3>What raw data can’t fix</h3><p>Areas where the sensor itself was full stay white, and very dark areas show noise when lifted. Raw follows the camera’s own colours and lens straightening. In very plain or dark photos the straightening can’t be measured.</p></div><div><h3>Your work is remembered here</h3><p>Picks, stars, edits and what Stripmark has learned stay in this browser. Load the same files again to continue. Your original files are never changed.</p></div></div></section>
 <section><h2>Keyboard shortcuts</h2><dl id="g-k"></dl></section>
-<section id="privacy"><h2>Privacy</h2><p>Your photos are opened, edited and exported on your own device. They are never uploaded, and this page is blocked from sending data to any other site. There are no accounts, cookies, ads or analytics.</p><p style="margin-top:10px">Picks, stars, edits, saved looks, export choices and what Stripmark learns from your changes are stored in this browser. To delete them, clear this site’s data in your browser settings. GitHub hosts the page and, like any web host, can see visitors’ IP addresses. Exports leave out GPS location unless you choose to keep it.</p><p style="margin-top:10px"><a href="https://github.com/dk-lee-sk/stripmark">Source code</a>, <a href="https://github.com/dk-lee-sk/stripmark/issues">report a problem</a>, <a href="https://github.com/dk-lee-sk/stripmark/blob/main/THIRD-PARTY.md">credits and licences</a></p></section>
+<section id="privacy"><h2>Privacy</h2><p>Your photos are opened, edited and exported on your own device. They are never uploaded, and this page is blocked from sending data to any other site. There are no accounts, cookies, ads or analytics.</p><p style="margin-top:10px">Picks, stars, edits, saved looks, export choices and what Stripmark learns from your changes are stored in this browser. To delete them, clear this site’s data in your browser settings. GitHub hosts the page and, like any web host, can see visitors’ IP addresses. Exports leave out camera and lens serial numbers, and GPS location unless you choose to keep it.</p><p style="margin-top:10px"><a href="https://github.com/dk-lee-sk/stripmark">Source code</a>, <a href="https://github.com/dk-lee-sk/stripmark/issues">report a problem</a>, <a href="https://github.com/dk-lee-sk/stripmark/blob/main/THIRD-PARTY.md">credits and licences</a></p></section>
 </div></main>
 
 <style>
-dialog{border:0;background:var(--panel);color:var(--ink);width:min(560px,calc(100vw - 24px));padding:22px;max-height:calc(100% - 24px)}dialog::backdrop{background:#000c}
-#ex h2{font-size:32px;font-weight:700;margin-bottom:14px}#ex .g{display:grid;grid-template-columns:1fr 1fr;gap:12px}#ex label{display:grid;gap:3px;font-size:14px;color:var(--dim)}
-#ex label.in{display:flex;gap:9px;align-items:center;color:var(--ink);font-size:15px;min-height:36px}#ex summary{cursor:pointer;font:600 19px/1 var(--cond);padding:16px 0 12px}#ex p{color:var(--dim);margin:12px 0}
+dialog{border:0;border-radius:3px;background:var(--panel);color:var(--ink);width:min(580px,calc(100vw - 24px));padding:26px;max-height:calc(100% - 24px)}dialog::backdrop{background:#000b}
+#ex h2{font:700 semi-expanded 28px/1.1 var(--body);letter-spacing:-.02em;margin-bottom:18px}#ex .g{display:grid;grid-template-columns:1fr 1fr;gap:14px}#ex label{display:grid;gap:4px;font-size:14px;color:var(--dim)}
+#ex label.in{display:flex;gap:9px;align-items:center;color:var(--ink);font-size:15px;min-height:36px}#ex summary{cursor:pointer;font:600 16px/1 var(--body);padding:18px 0 14px}#ex p{color:var(--dim);margin:14px 0}
 @media(max-width:480px){#ex .g{grid-template-columns:1fr}}
 </style>
 <dialog id="ex" aria-labelledby="x-h"><h2 id="x-h"></h2><div class="g">
@@ -311,7 +347,7 @@ function exifSegment(meta,gps){
   const le=meta.le,S=v=>{const d=new Uint8Array(2);new DataView(d.buffer).setUint16(0,v,le);return d},L=v=>{const d=new Uint8Array(4);new DataView(d.buffer).setUint32(0,v,le);return d};
   const take=(m,skip)=>[...m.values()].filter(e=>TS[e.type]&&e.data.length<4000&&!skip.includes(e.tag));
   const zero=[0x10F,0x110,0x132,0x13B,0x8298,0x11A,0x11B,0x128].map(t=>meta.m0.get(t)).filter(Boolean);
-  const ex=take(meta.mE,[0x927C,0x9286,0xA005,0xA001,0xA002,0xA003]);ex.push({tag:0xA001,type:3,count:1,data:S(1)});
+  const ex=take(meta.mE,[0x927C,0x9286,0xA005,0xA001,0xA002,0xA003,0xA431,0xA435/* camera and lens serial numbers */]);ex.push({tag:0xA001,type:3,count:1,data:S(1)});
   const gp=gps?take(meta.mG,[]):[];
   zero.push({tag:0x112,type:3,count:1,data:S(1)});
   const size=n=>2+n*12+4,ext=a=>a.reduce((s,e)=>s+(e.data.length>4?e.data.length+(e.data.length&1):0),0);
@@ -440,6 +476,8 @@ function autoFix(s,o={}){
   let a=-1.5,b=2.5;for(let i=0;i<14;i++){const m=(a+b)/2;mean(m)<T?a=m:b=m}let ev=clamp((a+b)/2*(s.p98<150?.85:.7),-.9,s.p98<150?2.2:1.3);
   if(ev>0){/* dark scenes with bright lights in them are night shots and stay dark */ev*=o.style==='bright'||s.p98<150?1:.4+.6*smooth(.008,.05,s.gm);
     const lost=e=>{let f=0;for(let i=255;i>=0&&s2l(i/255)*2**e>1.5;i--)f+=s.U[i];return f};while(ev>0&&lost(ev)>Math.max(.012,s.white*1.3))ev-=.05;ev=Math.max(0,ev)}
+  /* snow, sand and white walls are meant to be bright: darken only as far as whites stay white, further if the photo or a face is truly overexposed */
+  if(ev<0&&o.style!=='dark')ev=Math.min(0,Math.max(ev,Math.log2(s2l(232/255)/s2l(Math.max(s.p98,1)/255))-.5*smooth(.05,.3,s.white)-(o.face>.4?clamp(Math.log2(o.face/.4),0,.7):0)));
   if(Math.abs(ev)<.07)ev=0;
   return{ev:+ev.toFixed(2),sh:Math.round(clamp((s.dark-.18)*90,0,38)),hi:-Math.round(clamp((s.white-.01)*500+Math.max(0,ev-.4)*30,0,45)),con:Math.round(clamp((190-(s.p98-s.p2))*.22,0,18))};
 }
@@ -696,8 +734,8 @@ function rawPump(){clearTimeout(rawIdle);if(!rawJobs.length){if(rawPool.every(w=
 const rawRun=(m,first)=>rawText().then(url=>new Promise((ok,no)=>{rawJobs[first?'unshift':'push']({m,ok,no,url});rawPump()}));
 const rawWhy=e=>/input\/output|data error|end of file/i.test(e.message)?'the raw part of the file is damaged or incomplete':/memory|allocat|abort|out of bounds/i.test(e.message)?'this browser ran out of memory':/unsupported/i.test(e.message)?'this raw type is not supported':e.message.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase()).replace(/\.$/,'');
 /* raw data comes in by itself where the JPEG is not enough. Returns the reason, or '' for the JPEG */
-const rawWant=it=>{if(!it.raw||it.rawBad)return'';const a=adj(it);if(a.raw)return'set';if(it.small)return'small';if(a.raw===0)return'';const k=JSON.stringify([a,S.look,S.auto,S.style,S.even&&it.even,it.face]);if(it.wk!==k){it.wk=k;const p=params(it);it.wv=isoOf(it)>6400?'':it.light.white>.02&&p.hi<0?'high':p.ev>=.8||p.sh>=50?'dark':p.ev<=-.7?'big':Math.abs(p.temp)>=60?'colour':''}return it.wv};
-const RAWSAY={set:'Using raw data.',small:'Using raw data, because this camera stores only a small JPEG.',high:'Using raw data, because bright areas are blown out in the JPEG.',dark:'Using raw data, to lift the dark areas cleanly.',big:'Using raw data, because the exposure change is large.',colour:'Using raw data, because the colour change is large.'};
+const rawWant=it=>{if(!it.raw||it.rawBad)return'';const a=adj(it);if(a.raw)return'set';if(it.small)return'small';if(a.raw===0)return'';const k=JSON.stringify([a,S.look,S.auto,S.style,S.even&&it.even,it.face]);if(it.wk!==k){it.wk=k;const p=params(it);it.wv=isoOf(it)>6400?'':it.light.white>.02&&p.hi<0?'high':p.hi<=-30?'soft':p.ev>=.8||p.sh>=50?'dark':p.ev<=-.7?'big':Math.abs(p.temp)>=60?'colour':''}return it.wv};
+const RAWSAY={set:'Using raw data.',small:'Using raw data, because this camera stores only a small JPEG.',high:'Using raw data, because bright areas are blown out in the JPEG.',soft:'Using raw data, to bring back detail in the bright areas.',dark:'Using raw data, to lift the dark areas cleanly.',big:'Using raw data, because the exposure change is large.',colour:'Using raw data, because the colour change is large.'};
 /* lens straightening measured on one photo helps others from the same lens and zoom that are too plain to measure */
 const bends=new Map(),lensKey=it=>{const m=it.meta,h=(a,t)=>{const e=a.get(t);return e?String.fromCharCode(...e.data.slice(0,64)):''};return h(m.m0,0x110)+'|'+h(m.mE,0xA434)+'|'+h(m.mE,0x920A)};
 const useRaw=it=>!!rawWant(it),rawReady=it=>useRaw(it)&&it.rd,mids=new Map();
@@ -717,7 +755,7 @@ async function add(files){
   files=[...files].filter(f=>/\.(cr2|cr3|nef|arw|raf|jpe?g)$/i.test(f.name)&&!f.name.startsWith('.'));
   const fresh=files.filter(f=>{const k=(f.webkitRelativePath||f.path||'')+f.name+f.size+f.lastModified;return known.has(k)?false:known.add(k)});
   if(!fresh.length){$('count').textContent=files.length?'Those photos are already here':'No raw or JPEG files found';return}
-  $('empty').hidden=true;$('work').hidden=$('more').hidden=$('exp').hidden=$('pan').hidden=$('mob').hidden=false;$('photos').classList.add('on');total+=fresh.length;busy++;prog();panel();
+  $('empty').hidden=true;$('work').hidden=$('more').hidden=$('exp').hidden=$('pan').hidden=$('mob').hidden=false;$('photos').classList.add('on');light();total+=fresh.length;busy++;prog();panel();
   let t0=0;await Promise.all(fresh.map(async f=>{try{const r=await run({op:'scan',file:f});items.push({...r,file:f,name:f.name,key:f.name+'|'+f.size,time:r.meta.time||0,id:++nid})}catch(e){fails.push(f.name+': '+e.message)}
     done++;prog();if(performance.now()-t0>1200){t0=performance.now();regroup()}}));
   busy--;prog();regroup();eyes();
@@ -844,8 +882,10 @@ function node(it){if(it.el)return it.el;const e=it.el=document.createElement('di
 const shown=i=>({all:1,yes:i.pick,no:!i.pick,near:i.near,s1:star(i)>0,s3:star(i)>2,s5:star(i)>4,eyes:i.blink,edit:Object.keys(own(i)).length,raw:useRaw(i)})[S.show];
 function tick(it,on,range){const L=order().filter(shown);if(range&&last&&L.includes(last)){let[a,b]=[L.indexOf(last),L.indexOf(it)];if(a>b)[a,b]=[b,a];for(const i of L.slice(a,b+1))on?sel.add(i):sel.delete(i)}else on?sel.add(it):sel.delete(it);last=it;selected()}
 const pickSel=l=>{sel.clear();l.forEach(i=>sel.add(i));last=l.at(-1)||null;selected()};
-function selected(){for(const i of items)if(i.el){i.box.checked=sel.has(i);i.el.classList.toggle('sel',sel.has(i))}counts();$('b-cmp').hidden=sel.size<2;$('b-cmp').disabled=sel.size>4;$('b-cmp').title=sel.size>4?'Select 2 to 4 photos':'';$('b-all').textContent=sel.size?'Clear selection':'Select all';panel()}
-function paint(){
+function selected(){for(const i of items)if(i.el){i.box.checked=sel.has(i);i.el.classList.toggle('sel',sel.has(i))}counts();$('b-cmp').hidden=sel.size<2;$('b-cmp').disabled=sel.size>4;$('b-cmp').title=sel.size>4?'Select 2 to 4 photos':'';$('b-all').textContent=sel.size?'Clear selection':'Select all';$('b-pk').hidden=$('b-dr').hidden=!sel.size;$('sheet').classList.toggle('any',!!sel.size);panel()}
+const only2=v=>{S.show=v;$('s-show').value=v;save();paint()};
+function filters(){const L=live(),C={all:L.length,yes:L.filter(i=>i.pick).length,near:S.goal?L.filter(i=>i.near&&!i.pick).length:0,no:L.filter(i=>!i.pick).length,eyes:S.eyes?L.filter(i=>i.blink).length:0};for(const b of $('flt').children){const k=b.dataset.f;b.children[0].textContent=C[k];b.hidden=!C[k]&&k!=='all'&&S.show!==k;b.setAttribute('aria-pressed',S.show===k)}}
+function paint(){filters();
   const out=[];for(const g of groups){const v=g.m.filter(shown);if(!v.length)continue;
     if(!g.el){g.el=document.createElement('div');g.el.className='strip';g.el.innerHTML='<p><span></span><button>Compare faces</button><button>Select group</button></p><div></div>';const[f,q]=g.el.querySelectorAll('button');f.onclick=()=>faceView(g);q.onclick=()=>pickSel(g.m)}
     const[p,b]=g.el.children;p.hidden=g.m.length<2;p.firstChild.textContent=`${g.m.length} similar shots`;p.children[1].hidden=!hasFaces(g);
@@ -854,7 +894,7 @@ function paint(){
   $('sheet').replaceChildren(...out);note(!out.length);selected();$('b-face').disabled=!groups.some(hasFaces);$('g-of').textContent='of '+live().length;$('s-keep').disabled=!!S.goal;if(view==='one')head();if(view==='face')faceSync();if(view==='cmp')cells.forEach(c=>c.sync())}
 function note(none){const m=groups.filter(g=>g.m.length>1).length,n=[];if(m)n.push(`${m} group${m>1?'s':''} of similar shots.`);if(twins)n.push(`${twins} JPEG cop${twins>1?'ies':'y'} skipped because the raw file is here.`);if(eyeMsg)n.push(eyeMsg);
   else if(!busy&&S.eyes){const k=live().filter(i=>i.blink).length;if(k)n.push(`Eyes may be closed in ${k} photo${k>1?'s':''}.`);if(eyesOff)n.push('The closed-eye check could not start in this browser, so look over photos of people.')}
-  if(fails.length)n.push('Could not read '+fails.slice(0,4).join('; ')+(fails.length>4?` and ${fails.length-4} more`:'')+'.');if(none&&!busy)n.push('Nothing to show with this filter.');$('note').textContent=n.join(' ')+' ';const m2=live().filter(i=>i.near&&!i.pick).length;if(S.goal&&m2){const b=document.createElement('button'),on=S.show==='near';b.textContent=on?'Back to all photos':`See the ${m2} that just missed`;b.onclick=()=>{S.show=$('s-show').value=on?'all':'near';paint()};$('note').append(b)}}
+  if(fails.length)n.push('Could not read '+fails.slice(0,4).join('; ')+(fails.length>4?` and ${fails.length-4} more`:'')+'.');if(none&&!busy)n.push('Nothing to show with this filter.');$('note').textContent=n.join(' ')}
 const say=(i,v)=>{const d=D(i);d.pick=v;delete d.nl},flip=(it,v=!it.pick)=>{mark();say(it,v);save();choose()},rate=(l,n)=>{if(!l.length)return;mark();l.forEach(i=>D(i).star=n);save();paint()};
 
 /* ---- the edit panel works on the open photo, or on every selected photo ---- */
@@ -1004,13 +1044,21 @@ let gt=0;const goal=v=>{v=Math.max(0,Math.min(live().length,Math.round(+v||0)));
 const now=()=>S.goal||live().filter(i=>i.pick).length;$('g-dn').onclick=()=>goal(Math.max(1,now()-1));$('g-up').onclick=()=>goal(now()+1);$('g-x').onclick=()=>goal(0);
 $('unlearn').onclick=()=>{taught={};for(const g of groups)for(const i of g.m)if(dec[i.key]?.pick!==undefined)dec[i.key].nl=1;save();choose()};
 $('s-size').oninput=e=>{S.size=+e.target.value;$('sheet').style.setProperty('--s',S.size+'px');save()};$('b-rules').onclick=e=>{const h=$('rules').hidden=!$('rules').hidden;e.target.setAttribute('aria-expanded',!h)};
+for(const b of $('flt').children)b.onclick=()=>only2(b.dataset.f);const pickAll=v=>{mark();targets().forEach(i=>say(i,v));save();choose()};$('b-pk').onclick=()=>pickAll(true);$('b-dr').onclick=()=>pickAll(false);
 $('b-all').onclick=()=>pickSel(sel.size?[]:order().filter(shown));$('g-x').hidden=!S.goal;
 $('undo').onclick=()=>{const u=undo.pop();if(!u)return;const o=JSON.parse(u),sh=S.show;Object.assign(S,o.S);S.show=sh;dec=o.dec;showS();$('g-x').hidden=!S.goal;save();$('undo').hidden=!undo.length;regroup();draw();panel()};
 $('clear').onclick=()=>{mark();for(const i of items)delete dec[i.key];S.base={};S.goal=0;showS();$('g-x').hidden=true;save();choose();changed(live())};
 $('pickf').onclick=$('more').onclick=()=>$('ff').click();$('pickd').onclick=()=>$('fd').click();for(const i of['ff','fd'])$(i).onchange=e=>{add(e.target.files);e.target.value=''};
 const SAMP=[1,2,3,4,5,6,7,8,9].map(n=>`SAMPLE_010${n}.jpg`),getS=async n=>{const r=await fetch('samples/'+n);if(!r.ok)throw Error(n);return new File([await r.blob()],n,{type:'image/jpeg',lastModified:1})};
-$('demo').onclick=async()=>{$('demo').disabled=true;try{await add(await Promise.all(SAMP.map(getS)))}catch{$('count').textContent='The sample photos could not be loaded'}$('demo').disabled=false};
-$('hero').innerHTML=[2,5,7,8,9].map((n,i)=>`<figure><img alt="" src="samples/SAMPLE_010${n}.jpg">${i===1||i===3?RING:''}</figure>`).join('');
+const trial=(id,f)=>$(id).onclick=async()=>{for(const b of['demo','demor'])$(b).disabled=true;$('dl').textContent='';try{const l=await f();await add(l);$('dl').textContent=''}catch{$('dl').textContent='The sample photos could not be loaded. Check your connection and try again.'}for(const b of['demo','demor'])$(b).disabled=false};
+trial('demo',()=>Promise.all(SAMP.map(getS)));
+const RAWS=['WINTER_LAKE.CR2','WINTER_SHRINE.CR2','WINTER_TREE.CR2'];
+trial('demor',async()=>{let got=0;const all=67.3e6,out=[];for(const n of RAWS){const r=await fetch('samples/raw/'+n);if(!r.ok)throw Error(n);const P=[],d=r.body.getReader();for(;;){const{done,value}=await d.read();if(done)break;P.push(value);got+=value.length;$('dl').textContent=`Downloading ${Math.min(67,Math.round(got/1e6))} of 67 MB`}out.push(new File(P,n,{lastModified:1}))}return out});
+/* start page: the order is the one Stripmark itself gives these twelve photos */
+const ROLL=[2,5,7,8,9,10,11,12,3,1,4,6];$('hero').innerHTML=[0,6].map(o=>`<div class="film"><div>${[1,2,3,4,5,6].map(n=>`<figure><img alt="" src="samples/roll/${String(n+o).padStart(2,'0')}.jpg">${RING}</figure>`).join('')}</div></div>`).join('');
+const roll=v=>{const n=clamp(Math.round(+v||0),1,12);document.querySelectorAll('#hero figure').forEach((f,i)=>f.classList.toggle('on',ROLL.indexOf(i+1)<n));return n},setN=v=>$('h-n').value=roll(v);
+$('h-n').oninput=e=>{if(e.target.value)roll(e.target.value)};$('h-n').onchange=e=>setN(e.target.value);$('h-up').onclick=()=>setN(+$('h-n').value+1);$('h-dn').onclick=()=>setN(+$('h-n').value-1);setN(4);
+$('ba-r').oninput=e=>$('ba').style.setProperty('--x',e.target.value+'%');
 const walk=async en=>{if(en.isFile)return[await new Promise((a,b)=>en.file(a,b)).then(f=>{f.path=en.fullPath;return f})];const r=en.createReader(),o=[];for(;;){const l=await new Promise((a,b)=>r.readEntries(a,b));if(!l.length)break;for(const x of l)o.push(...await walk(x))}return o};
 addEventListener('dragover',e=>{e.preventDefault();$('drop').classList.add('over')});addEventListener('dragleave',e=>{if(!e.relatedTarget)$('drop').classList.remove('over')});
 addEventListener('drop',async e=>{e.preventDefault();$('drop').classList.remove('over');tab('photos');const en=[...e.dataTransfer.items].map(i=>i.webkitGetAsEntry?.()).filter(Boolean),fl=[...e.dataTransfer.files];try{add(en.length?(await Promise.all(en.map(walk))).flat():fl)}catch{add(fl)}});
@@ -1025,7 +1073,9 @@ addEventListener('keydown',e=>{const t=e.target,k=e.key.toLowerCase(),mod=e.meta
 addEventListener('keyup',e=>{if(e.key==='\\')ho(false)});
 
 /* ---- instructions tab ---- */
-function tab(n){for(const t of['photos','guide']){$(t).hidden=t!==n;$('t-'+t).setAttribute('aria-selected',t===n)}if(n==='photos')draw()}
+/* light table for reading, neutral grey for judging photos */
+function light(){document.body.classList.toggle('dim',$('guide').hidden&&!$('work').hidden)}
+function tab(n){for(const t of['photos','guide']){$(t).hidden=t!==n;$('t-'+t).setAttribute('aria-selected',t===n)}light();if(n==='photos')draw()}
 $('t-photos').onclick=()=>tab('photos');$('t-guide').onclick=()=>tab('guide');
 const row=([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`;
 $('g-k').innerHTML=KEYS.map(([a,b])=>row([`<kbd>${esc(a)}</kbd>`,b])).join('');
@@ -1054,7 +1104,7 @@ $('x-go').onclick=async()=>{const m=$('x-msg');
   if(!sets[0].length){m.textContent='None of the photos could be exported.';$('x-go').disabled=false;return}
   if(X.list){const u=new TextEncoder().encode(L.map((i,x)=>`${i.name}\t${names[x]}\t${'*'.repeat(star(i))}`).join('\r\n')+'\r\n');sets[0].push({name:'picked-files.txt',blob:new Blob([u]),size:u.length,crc:crc32(u),time:0})}
   const nm=X.name==='seq'?pre:'photos';ready=sets.map((s,i)=>({name:sets.length>1?`${nm}-${i+1}.zip`:`${nm}.zip`,blob:zip(s)}));$('x-go').disabled=false;$('x-go').textContent=`Save ${ready[0].name} (${mb(ready[0].blob.size)})`;m.textContent=`${out.filter(Boolean).length} photo${out.filter(Boolean).length===1?'':'s'} ready${nraw?`, ${nraw} from raw data`:''}.`+(jp.length?` The camera JPEG was used for ${jp.join(', ')} because the raw data could not be read.`:'')+(bad.length?` Could not export ${bad.join(', ')}.`:'')};
-if(typeof OffscreenCanvas==='undefined'||!OffscreenCanvas.prototype.convertToBlob){$('old').hidden=false;for(const i of['pickf','pickd','demo'])$(i).disabled=true}
+if(typeof OffscreenCanvas==='undefined'||!OffscreenCanvas.prototype.convertToBlob){$('old').hidden=false;for(const i of['pickf','pickd','demo','demor'])$(i).disabled=true}
 counts();
 }
 </script></body></html>
