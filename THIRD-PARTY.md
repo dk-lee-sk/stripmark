@@ -6,6 +6,7 @@
 |---|---|---|
 | [Human 3.3.6](https://github.com/vladmandic/human) by Vladimir Mandic | Face detection for the closed-eye check | MIT, see `vendor/human-LICENSE.txt` |
 | BlazeFace and FaceMesh models, from Google MediaPipe, as converted for Human | Face detection for the closed-eye check | See the [Human models documentation](https://github.com/vladmandic/human/wiki/Models) |
+| [LibRaw 0.22.0](https://www.libraw.org) by LibRaw LLC | Reading raw sensor data | LGPL 2.1 or CDDL 1.0, see `raw-decoder` |
 | [Barlow and Barlow Condensed](https://github.com/jpt/barlow) by Jeremy Tribby | Typefaces | SIL Open Font License, see `vendor/fonts` |
 
 ## Sample photos

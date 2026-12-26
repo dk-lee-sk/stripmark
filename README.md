@@ -12,6 +12,7 @@ Sort, edit and export Canon raw photos in your browser. Free, with nothing to in
 
 - **Picks:** groups copies and bursts, suggests the sharpest and best-exposed frame, and flags blur and possible closed eyes. You can change every pick.
 - **Edits in batches:** select many photos and change exposure, contrast, colour, vignette, grain and more in one go. Includes automatic exposure, 46 presets and your own saved looks.
+- **Raw data, when you need it:** tick Use raw data to edit the sensor data instead of the camera's JPEG. It recovers highlights the JPEG lost, lifts shadows and corrects colour casts, starting from a close match to the camera's own colours.
 - **Checks:** 100% zoom, side-by-side compare, clipping and focus marks, and star ratings.
 - **Exports:** JPEGs in a zip, with resizing, Instagram shapes, borders, renaming and watermarks.
 
@@ -19,7 +20,10 @@ Works with Canon CR2 and CR3 files, and JPEGs from any camera. Use a current ver
 
 ## Limits
 
-- It edits the full-size JPEG that the camera stores inside each raw file, not the raw sensor data. Blown highlights can't be recovered.
+- By default it edits the full-size JPEG that the camera stores inside each raw file, which is fast. Use raw data is slower: expect a few seconds per photo.
+- With raw data on, distortion from wide lenses isn't corrected. Areas where the sensor itself was full stay white.
+- There are no brushes, masks, spot removal or layers.
+- Raw editing has been tested with files from the EOS 40D, 5D Mark II and M50. Other Canon models should work but haven't been checked.
 - Raw files shot in HDR PQ mode and older CRW files don't load. Some early Canon DSLRs store only a small JPEG, so exports from them are small.
 - Blur and closed-eye checks are estimates. Look over photos of people yourself.
 - Very large batches depend on your computer's memory. It has been tested with 60 raw files of 24 megapixels.
@@ -30,7 +34,7 @@ Photos are processed on your device and never uploaded. The page has no accounts
 
 ## Run it yourself
 
-There is no build step. Serve the folder with any web server:
+There is no build step for the page. The raw decoder is already compiled; see `raw-decoder` to rebuild it. Serve the folder with any web server:
 
 ```
 python3 -m http.server 8000
