@@ -1,8 +1,8 @@
 # Stripmark
 
-Quick picks and edits for photographers.
+Drop in a shoot, say how many photos to keep, and save finished JPEGs.
 
-Sort, edit and export Canon raw photos in your browser. Free, with nothing to install, and your photos stay on your computer.
+Works with Canon, Nikon, Sony and Fujifilm raw files, and JPEGs from any camera. Free, with nothing to install, and your photos stay on your computer.
 
 **[Open the tool](https://dk-lee-sk.github.io/stripmark/)**
 
@@ -10,27 +10,31 @@ Sort, edit and export Canon raw photos in your browser. Free, with nothing to in
 
 ## What it does
 
-- **Picks:** groups copies and bursts, suggests the sharpest and best-exposed frame, and flags blur and possible closed eyes. You can change every pick.
-- **Edits in batches:** select many photos and change exposure, contrast, colour, vignette, grain and more in one go. Includes automatic exposure, 46 presets and your own saved looks.
-- **Raw data, when you need it:** tick Use raw data to edit the sensor data instead of the camera's JPEG. It recovers highlights the JPEG lost, lifts shadows and corrects colour casts, starting from a close match to the camera's own colours.
-- **Checks:** 100% zoom, side-by-side compare, clipping and focus marks, and star ratings.
+- **Keep my best:** type a number and it picks that many across the whole shoot, by focus, exposure, open eyes and variety. It shows what just missed. On auto it keeps the best of each group of similar shots.
+- **Compare faces:** lines up each person across similar frames, marks closed eyes and soft focus, and keeps the frame you choose.
+- **Learns from you:** after five changes inside groups, picks shift towards what you prefer. This stays in your browser, and you can switch it off or make it forget.
+- **One finish for the set:** evens out brightness between neighbouring photos and applies one look. Change a single photo whenever you like. There are 46 looks, and you can save your own.
+- **Raw data when it helps:** small corrections use the camera's JPEG, which is fast. Blown highlights, dark shadows and big changes use the sensor data, starting from a close match to the camera's own colours and lens straightening.
 - **Exports:** JPEGs in a zip, with resizing, Instagram shapes, borders, renaming and watermarks.
 
-Works with Canon CR2 and CR3 files, and JPEGs from any camera. Use a current version of Chrome, Edge, Firefox or Safari, ideally on a computer.
+Reads CR2, CR3, NEF, ARW, RAF and JPEG. Use a current version of Chrome, Edge, Firefox or Safari, ideally on a computer.
 
 ## Limits
 
-- By default it edits the full-size JPEG that the camera stores inside each raw file, which is fast. Use raw data is slower: expect a few seconds per photo.
-- With raw data on, distortion from wide lenses isn't corrected. Areas where the sensor itself was full stay white.
+- Picks are suggestions. It can't judge the moment or the expression, and sunglasses, profiles and squinting can fool the eye check. Look over photos of people yourself.
 - There are no brushes, masks, spot removal or layers.
-- Raw editing has been tested with files from the EOS 40D, 5D Mark II and M50. Other Canon models should work but haven't been checked.
-- Raw files shot in HDR PQ mode and older CRW files don't load. Some early Canon DSLRs store only a small JPEG, so exports from them are small.
-- Blur and closed-eye checks are estimates. Look over photos of people yourself.
+- Raw data takes several seconds per photo. Many Sony and older Fujifilm cameras store only a small JPEG, so all their exports use it.
+- Above ISO 6400 the camera's own JPEG is usually cleaner, so it is used unless you choose raw or the JPEG is small.
+- Lens straightening is measured from the camera's JPEG. In very plain or dark photos it can't be measured and is left out.
+- Areas where the sensor itself was full stay white.
+- Raw files the decoder can't read, such as Nikon's High Efficiency format, fall back to the camera's JPEG. Canon HDR PQ and older CRW files don't load.
 - Very large batches depend on your computer's memory. It has been tested with 60 raw files of 24 megapixels.
+
+Raw editing has been tested with at least one file from each of these: Canon 40D, 5D Mark II, M50, R3 and R8; Nikon D90, D300, D3S, D4, D800E, D810 and D5100; Sony NEX-5N, NEX-7, A5000, A7 III and A7 IV; Fujifilm X-E1 and X-E2. Others may work but haven't been checked.
 
 ## Privacy
 
-Photos are processed on your device and never uploaded. The page has no accounts, cookies, ads or analytics, and its security policy blocks it from sending data to other sites. Picks, edits and settings are stored in your browser. GitHub hosts the page and can see visitors' IP addresses.
+Photos are processed on your device and never uploaded. The page has no accounts, cookies, ads or analytics, and its security policy blocks it from sending data to other sites. Picks, edits, settings and what it learns from your changes are stored in your browser. GitHub hosts the page and can see visitors' IP addresses.
 
 ## Run it yourself
 

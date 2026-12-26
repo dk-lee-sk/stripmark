@@ -43,7 +43,8 @@ static float denoise16(u16*img,int w,int h,float ky,float kc){
     for(int c=0;c<3;c++){float*cur=P[c].data();std::fill(acc.begin(),acc.begin()+W*H,0.f);
       for(int l=0;l<(level<.012f?3:5);l++){int s=1<<l;if(4*s>=std::min(W,H))break;smooth5(cur,lo.data(),tmp.data(),W,H,s);float t=c?kc*(level<.012f?1.25f:l==0?1.1f:1.1f+std::min(.9f,level*18))*SC[l]:ky*.62f*SY[l];
         {const V4 T2=wasm_f32x4_splat(t*t);int i=0;for(;i+4<=W*H;i+=4){V4 L=LD(&lo[i]),d=wasm_f32x4_sub(LD(cur+i),L),dd=wasm_f32x4_mul(d,d),g=wasm_f32x4_gt(dd,T2),z=wasm_f32x4_sub(d,wasm_f32x4_div(wasm_f32x4_mul(T2,d),dd));ST(&acc[i],wasm_f32x4_add(LD(&acc[i]),wasm_v128_and(z,g)));ST(cur+i,L);}for(;i<W*H;i++){float d=cur[i]-lo[i],m=d*d/(t*t+1e-9f);acc[i]+=m>1?d*(1-1/m):0;cur[i]=lo[i];}}} // garrote shrink keeps edges
-      for(int i=0;i<W*H;i++)cur[i]+=acc[i];}
+      for(int i=0;i<W*H;i++)cur[i]+=acc[i];
+      if(level>.03f){for(int k=0;k<(level>.05f?3:1);k++){despeck(cur,tmp.data(),W,H);memcpy(cur,tmp.data(),sizeof(float)*W*H);}}} // specks strong enough to pass as detail
     for(int y=ty-y0;y<std::min(h,ty+T)-y0;y++)for(int x=tx-x0;x<std::min(w,tx+T)-x0;x++){int i=y*W+x;float g=P[0][i]-(P[1][i]+P[2][i])*.25f,v[3]={g+P[1][i],g,g+P[2][i]};const u16*s=img+((size_t)(y+y0)*w+x+x0)*3;u16*o=&out[((size_t)(y+y0)*w+x+x0)*3];
       for(int c=0;c<3;c++){float q=v[c]>0?v[c]:0;q=q*q*a[c]*.25f-.125f*a[c]-b[c]/a[c];if(s[c]>=64000)q=s[c];o[c]=q<0?0:q>65535?65535:(u16)(q+.5f);}}}
   // smoothing makes deep shadows slightly too dark; put their average brightness back
