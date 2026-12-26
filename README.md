@@ -1,10 +1,12 @@
-# Raw photo picker
+# Stripmark
+
+Quick picks and edits for photographers.
 
 Sort, edit and export Canon raw photos in your browser. Free, with nothing to install, and your photos stay on your computer.
 
-**[Open the tool](https://dk-lee-sk.github.io/raw-photo-picker/)**
+**[Open the tool](https://dk-lee-sk.github.io/stripmark/)**
 
-![Raw photo picker](social.jpg)
+![Stripmark](social.jpg)
 
 ## What it does
 
@@ -38,6 +40,6 @@ Then open http://localhost:8000. Opening `index.html` directly from disk doesn't
 
 ## Problems and ideas
 
-[Open an issue](https://github.com/dk-lee-sk/raw-photo-picker/issues) with your camera model and browser. Please don't attach photos you wouldn't want to be public.
+[Open an issue](https://github.com/dk-lee-sk/stripmark/issues) with your camera model and browser. Please don't attach photos you wouldn't want to be public.
 
 See [THIRD-PARTY.md](THIRD-PARTY.md) for credits and licences.

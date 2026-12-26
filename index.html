@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Raw photo picker: sort and edit Canon raw photos in your browser</title>
+<title>Stripmark: sort and edit Canon raw photos in your browser</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Sort, edit and export Canon raw photos in your browser. Groups similar shots, suggests the best frame, edits in batches. Free, nothing to install, and photos stay on your computer.">
-<link rel="canonical" href="https://dk-lee-sk.github.io/raw-photo-picker/"><link rel="icon" href="icon.svg" type="image/svg+xml">
-<meta property="og:type" content="website"><meta property="og:title" content="Raw photo picker"><meta property="og:description" content="Sort, edit and export Canon raw photos in your browser. Groups similar shots, suggests the best frame, edits in batches. Free, nothing to install, and photos stay on your computer."><meta property="og:url" content="https://dk-lee-sk.github.io/raw-photo-picker/"><meta property="og:image" content="https://dk-lee-sk.github.io/raw-photo-picker/social.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dk-lee-sk.github.io/stripmark/"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:title" content="Stripmark: quick picks and edits for photographers"><meta property="og:description" content="Sort, edit and export Canon raw photos in your browser. Groups similar shots, suggests the best frame, edits in batches. Free, nothing to install, and photos stay on your computer."><meta property="og:url" content="https://dk-lee-sk.github.io/stripmark/"><meta property="og:image" content="https://dk-lee-sk.github.io/stripmark/social.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(vendor/fonts/barlow-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(vendor/fonts/barlow-latin-500-normal.woff2) format("woff2")}
@@ -43,7 +43,7 @@ nav button{background:none;border-radius:0;border-bottom:3px solid transparent;p
 nav button[aria-selected=true]{border-bottom-color:var(--red)}nav button:hover:not(:disabled){background:none;border-bottom-color:#777}
 #count{flex:1 1 90px;color:var(--dim);font-size:15px}
 </style>
-<header><h1>Raw photo picker</h1><nav role="tablist"><button role="tab" id="t-photos" aria-selected="true" aria-controls="photos">Photos</button><button role="tab" id="t-guide" aria-selected="false" aria-controls="guide">Instructions</button></nav>
+<header><h1>Stripmark</h1><nav role="tablist"><button role="tab" id="t-photos" aria-selected="true" aria-controls="photos">Photos</button><button role="tab" id="t-guide" aria-selected="false" aria-controls="guide">Instructions</button></nav>
 <div id="count" aria-live="polite"></div><div class="row"><button id="undo" hidden>Undo</button><button id="more" hidden>Add photos</button><button id="exp" class="go" hidden>Export</button></div></header>
 
 <main id="photos" role="tabpanel" aria-labelledby="t-photos">
@@ -65,7 +65,7 @@ nav button[aria-selected=true]{border-bottom-color:var(--red)}nav button:hover:n
 .ask small{display:block;margin-top:16px;font-size:13px;color:var(--dim)}.ask a,#guide a{color:var(--ink)}
 </style>
 <section id="empty"><div id="drop"><div class="neg" aria-hidden="true"><div id="hero"></div></div>
-<div class="ask"><h2>Drop your photos here</h2><p>Canon CR2 and CR3 raw files, or JPEGs. A whole folder is fine. Everything runs in this browser and your photos are not uploaded.</p><p id="old" hidden style="color:#fff">This browser is too old for the tool. Please use a current version of Chrome, Edge, Firefox or Safari.</p>
+<div class="ask"><h2>Drop your photos here</h2><p>Quick picks and edits for photographers. Canon CR2 and CR3 raw files, or JPEGs. A whole folder is fine. Everything runs in this browser and your photos are not uploaded.</p><p id="old" hidden style="color:#fff">This browser is too old for the tool. Please use a current version of Chrome, Edge, Firefox or Safari.</p>
 <div class="row"><button class="go" id="pickf">Choose files</button><button id="pickd">Choose a folder</button><button id="demo">Try sample photos</button></div>
 <small>Sample photos: Stefan van der Walt, Rachel Michetti and SpaceX (public domain), danielbuechele and vultilion (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped).</small></div></div></section>
 <input type="file" id="ff" multiple hidden accept=".cr2,.cr3,.jpg,.jpeg,.CR2,.CR3,.JPG"><input type="file" id="fd" webkitdirectory hidden>
@@ -184,7 +184,7 @@ kbd{font:600 15px/1.5 Barlow,sans-serif;background:var(--ctl);border-radius:3px;
 @media(max-width:700px){#try{grid-template-columns:minmax(0,1fr)}dl div{grid-template-columns:104px 1fr}}
 </style>
 <div>
-<section><h2>From memory card to finished JPEGs</h2><ol id="steps"><li><h3>Load</h3><p>Drop in a folder. If you shoot raw plus JPEG, the matching JPEG is skipped.</p></li><li><h3>Pick</h3><p>Similar shots share a strip and the suggested frame has a red ring. Press Pick on any photo to change it.</p></li><li><h3>Edit together</h3><p>Tick photos, or press Select picks. Every slider in the panel then changes all of them.</p></li><li><h3>Export</h3><p>Choose the size, shape, names and watermark, then save the zip.</p></li></ol></section>
+<section><h2>From memory card to finished JPEGs</h2><p style="margin:-4px 0 20px;color:#d6d6d2">Stripmark is named after the red mark photographers draw on a film strip to show which frame to print.</p><ol id="steps"><li><h3>Load</h3><p>Drop in a folder. If you shoot raw plus JPEG, the matching JPEG is skipped.</p></li><li><h3>Pick</h3><p>Similar shots share a strip and the suggested frame has a red ring. Press Pick on any photo to change it.</p></li><li><h3>Edit together</h3><p>Tick photos, or press Select picks. Every slider in the panel then changes all of them.</p></li><li><h3>Export</h3><p>Choose the size, shape, names and watermark, then save the zip.</p></li></ol></section>
 <section id="try"><div id="ba"><canvas id="g-a"></canvas><canvas id="g-b"></canvas><i id="g-l"></i><span style="left:10px">Before</span><span style="right:10px">After</span><input type="range" id="g-r" min="0" max="100" value="45" aria-label="Before and after divider"></div><div><h2>See what each tool does</h2><p style="margin-bottom:14px">Choose a tool, then drag across the photo.</p><div class="row" id="g-t"></div><p id="g-s" style="margin-top:14px;color:#d6d6d2"></p></div></section>
 <section><h2>Recipes by type of shoot</h2><div class="cards">
 <div><h3>Family and portraits</h3><p>Show “Eyes may be closed” first and check those frames. Compare the rest of the group at 100%. Then use Optimise exposure, Soft portrait and a vignette of about −15.</p></div>
@@ -197,7 +197,7 @@ kbd{font:600 15px/1.5 Barlow,sans-serif;background:var(--ctl);border-radius:3px;
 <section><h2>What the controls mean</h2><dl id="g-d"></dl></section>
 <section><h2>Keyboard shortcuts</h2><dl id="g-k"></dl></section>
 <section><h2>Good to know</h2><div class="cards"><div><h3>It edits the camera’s own JPEG</h3><p>Each raw file holds a full-size JPEG, and that is what gets edited. It suits normal corrections. It can’t bring back a white sky the way Lightroom can with raw data.</p></div><div><h3>Suggestions need checking</h3><p>Blur and closed eyes are estimates. Sunglasses, profiles and laughing eyes can fool the eye check, so it only flags photos and lowers their rank in a group.</p></div><div><h3>Your work is remembered here</h3><p>Picks, stars and edits are kept in this browser. Load the same files again to continue. Your original files are never changed.</p></div></div></section>
-<section id="privacy"><h2>Privacy</h2><p>Your photos are opened, edited and exported on your own device. They are never uploaded, and this page is blocked from sending data to any other site. There are no accounts, cookies, ads or analytics.</p><p style="margin-top:10px">Picks, stars, edits, saved looks and export choices are stored in this browser. To delete them, clear this site’s data in your browser settings. GitHub hosts the page and, like any web host, can see visitors’ IP addresses. Exports leave out GPS location unless you choose to keep it.</p><p style="margin-top:10px"><a href="https://github.com/dk-lee-sk/raw-photo-picker">Source code</a>, <a href="https://github.com/dk-lee-sk/raw-photo-picker/issues">report a problem</a>, <a href="https://github.com/dk-lee-sk/raw-photo-picker/blob/main/THIRD-PARTY.md">credits and licences</a></p></section>
+<section id="privacy"><h2>Privacy</h2><p>Your photos are opened, edited and exported on your own device. They are never uploaded, and this page is blocked from sending data to any other site. There are no accounts, cookies, ads or analytics.</p><p style="margin-top:10px">Picks, stars, edits, saved looks and export choices are stored in this browser. To delete them, clear this site’s data in your browser settings. GitHub hosts the page and, like any web host, can see visitors’ IP addresses. Exports leave out GPS location unless you choose to keep it.</p><p style="margin-top:10px"><a href="https://github.com/dk-lee-sk/stripmark">Source code</a>, <a href="https://github.com/dk-lee-sk/stripmark/issues">report a problem</a>, <a href="https://github.com/dk-lee-sk/stripmark/blob/main/THIRD-PARTY.md">credits and licences</a></p></section>
 </div></main>
 
 <style>
@@ -442,7 +442,7 @@ if(typeof document==='undefined')onmessage=async({data:m})=>{try{const r=m.op===
 </script>
 <script>
 {
-const $=i=>document.getElementById(i),KEY='raw-photo-picker-1',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const $=i=>document.getElementById(i),KEY='raw-photo-picker-1'/* original name, kept so saved picks still load */,esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* ---- looks and sliders ---- */
 const LOOKS={natural:['Natural',{}],vivid:['Vivid',{con:20,sat:24,clar:10}],warm:['Warm',{temp:18,sat:6,con:6}],golden:['Golden hour',{temp:30,tint:5,hi:-15,sh:12,sat:10,hR:10,hG:3,hB:-12}],cool:['Cool and clean',{temp:-14,con:8,sat:-6,sB:7,sR:-3}],portrait:['Soft portrait',{clar:-22,con:-6,sh:14,hi:-12,temp:6,sat:-4}],cinema:['Cinema',{con:14,sat:-6,sR:-13,sG:1,sB:15,hR:13,hG:3,hB:-13,vig:-14}],vintage:['Vintage',{fade:75,con:-4,sat:-22,temp:14,sR:12,sG:-2,sB:10,hR:12,hG:7,hB:-24,vig:-26,grain:26}],film:['Faded film',{fade:60,sat:-16,temp:7,hi:-20}],matte:['Matte',{fade:85,con:8,sat:-10,sh:10}],mono:['Black and white',{bw:1,con:26}],noir:['Noir',{bw:1,con:58,clar:25,vig:-38,grain:30}]};
 
