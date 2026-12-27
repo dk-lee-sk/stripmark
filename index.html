@@ -98,10 +98,10 @@ nav button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -2px var(--in
 <div class="row"><button class="go" id="pickf">Choose photos</button><button id="pickd">Choose a folder</button></div></div></div>
 <div id="hero" role="img" aria-label="Twelve photos on two strips of film. Red rings mark the ones Stripmark would keep."></div>
 <div class="try"><p>No shoot to hand?</p><button id="demo">Try 9 JPEGs (under 1 MB)</button><button id="demor">Try 3 raw files (67 MB)</button><span id="dl" role="status"></span></div>
-<section class="raw"><figure class="ba" id="ba"><img src="samples/snow-jpeg.jpg" alt="Snowy steps under a red shrine gate, edited from the camera JPEG. The snow looks almost flat."><img src="samples/snow-raw.jpg" alt="The same steps edited from raw data. Footprints and ridges show in the snow."><input type="range" id="ba-r" min="0" max="100" value="50" aria-label="Slide between the camera JPEG and raw data"><figcaption class="l">Camera JPEG</figcaption><figcaption class="r">Raw data</figcaption></figure>
-<div><h2>The footprints were in the raw file</h2><p>Both halves have the same edit. The camera’s JPEG had already flattened the snow, so there was nothing left to bring out. Stripmark switches to raw data when a photo needs it.</p></div></section>
+<section class="raw"><figure class="ba" id="ba"><img src="samples/snow-jpeg.jpg" alt="Snowy steps under a red shrine gate, edited from the camera JPEG. The snow looks smooth, with faint marks."><img src="samples/snow-raw.jpg" alt="The same steps edited from raw data. Footprints and ridges show in the snow."><input type="range" id="ba-r" min="0" max="100" value="50" aria-label="Slide between the camera JPEG and raw data"><figcaption class="l">Camera JPEG</figcaption><figcaption class="r">Raw data</figcaption></figure>
+<div><h2>The footprints were in the raw file</h2><p>Both halves have the same edit. The camera’s JPEG had already smoothed away most of the snow’s texture. The raw file still had it. Stripmark switches to raw data when a photo needs it.</p></div></section>
 <dl class="facts"><div><dt>Opens</dt><dd>Raw files from Canon (CR2, CR3), Nikon (NEF), Sony (ARW) and Fujifilm (RAF), and JPEGs from any camera.</dd></div><div><dt>Works best on</dt><dd>A computer with a current version of Chrome, Edge, Firefox or Safari.</dd></div><div><dt>Costs</dt><dd>Nothing. There is no account and nothing to install.</dd></div><div><dt>Leaves out</dt><dd>Masks, spot removal and layers. Keep Lightroom or Photoshop for those.</dd></div></dl>
-<small>Winter photos by DK Lee. Other sample photos by Stefan van der Walt, Rachel Michetti and SpaceX (public domain), danielbuechele and vultilion (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped).</small></div></section>
+<small>Winter photos by DK Lee. Other sample photos by Stefan van der Walt, Rachel Michetti and SpaceX (public domain), danielbuechele and vultilion (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped).</small><small><a href="https://github.com/dk-lee-sk/stripmark/issues">Report a problem or suggest something</a>, <a href="https://github.com/dk-lee-sk/stripmark">source code</a></small></div></section>
 <input type="file" id="ff" multiple hidden accept=".cr2,.cr3,.nef,.arw,.raf,.jpg,.jpeg,.CR2,.CR3,.NEF,.ARW,.RAF,.JPG"><input type="file" id="fd" webkitdirectory hidden>
 
 <style>
@@ -192,7 +192,7 @@ nav button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -2px var(--in
 #hist{width:100%;height:60px;display:block;background:var(--film);margin-top:10px}
 #pan details{border-top:1px solid var(--line)}#pan summary{font:600 16px/1.1 var(--body);padding:15px 0;cursor:pointer}
 #pan .bd{padding-bottom:16px;display:grid;gap:10px}
-.sld{display:grid;grid-template-columns:1fr auto;font-size:15px;line-height:1.2}.sld output{color:var(--dim);font-variant-numeric:tabular-nums}.sld input{grid-column:1/-1;height:28px}
+.sld{display:grid;grid-template-columns:1fr auto;font-size:15px;line-height:1.2}#pan .rz,#pan .rz:hover{all:unset;font-size:15px;line-height:1.2;color:var(--dim);font-variant-numeric:tabular-nums}#pan .rz:not(:disabled){color:var(--ink);cursor:pointer}#pan .rz:not(:disabled)::before{content:"Reset";margin-right:10px;color:var(--dim);text-decoration:underline;text-underline-offset:3px}#pan .rz:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.sld input{grid-column:1/-1;height:28px}
 #pan label.in{display:flex;gap:10px;align-items:center;min-height:32px}
 #pan .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}#pan button{padding:6px 8px}
 #pan .main{gap:16px}#pan details h3{font-size:15px;font-weight:600;margin-top:12px}#pan details details{border-top:1px solid var(--line);margin-top:6px}#pan details details summary{font-size:15px}#pan summary span{font-weight:400;font-size:14px;color:var(--dim)}#pan .st{display:grid;gap:4px;font-size:14px;color:var(--dim)}
@@ -207,13 +207,13 @@ nav button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -2px var(--in
 <aside id="pan" hidden aria-label="Edit settings"><div class="hd"><h2 id="p-h"></h2><p id="p-s"></p><canvas id="hist" aria-label="Brightness histogram"></canvas></div>
 <fieldset id="fs" style="border:0;padding:0;margin:0">
 <div class="bd main"><select id="l-cat" aria-label="Look group"></select><div id="looks"></div><p class="h" id="l-now" aria-live="polite"></p><div data-s="ls" id="l-str"></div>
-<div class="bd" style="padding:0" data-s="ev temp hi sh"></div>
+<div class="bd" style="padding:0" data-s="ev con hi sh temp"></div>
 <div><label class="in"><input type="checkbox" id="a-au">Auto exposure</label><p class="h" id="a-say"></p></div><p class="h" id="raw-say" aria-live="polite"></p>
 <div class="two"><button id="k-all">Apply to all</button><button id="k-rst">Reset edits</button></div></div>
 <details id="d-crop"><summary>Crop and rotate</summary><div class="bd"><div class="two"><select id="e-ratio" aria-label="Crop shape"><option value="0">Original shape</option><option value="1">1:1</option><option value="1.25">5:4</option><option value="1.5">3:2</option><option value="1.77778">16:9</option></select><button id="e-rot">Rotate 90°</button></div><div class="bd" style="padding:0" data-s="angle zoom"></div><p class="h">Open one photo and drag it to move the crop.</p></div></details>
 <details id="d-more"><summary>More controls<span id="m-n"></span></summary><div class="bd">
 <h3>Raw data and auto</h3><label class="st">Edit from<select id="a-raw"><option value="">Raw data when it helps</option><option value="1">Always raw data</option><option value="0">Always the camera JPEG</option></select></label><label class="st">Auto exposure aims for<select id="a-style"><option value="balanced">Balanced</option><option value="bright">Bright and airy</option><option value="dark">Dark and moody</option></select></label><label class="in"><input type="checkbox" id="a-wb">Auto white balance</label><button id="a-match" hidden></button><button id="e-wb" aria-pressed="false">Set white from a grey point</button>
-<h3>Light and colour</h3><div class="bd" style="padding:0" data-s="con clar haze fade tint sat"></div>
+<h3>Light and colour</h3><div class="bd" style="padding:0" data-s="clar haze fade tint sat"></div>
 <h3>Vignette and grain</h3><div class="bd" style="padding:0" data-s="vig vigs grain gsize"></div>
 <h3>Detail</h3><div class="bd" style="padding:0" data-s="sharp nr"></div>
 <details><summary>Colour mixer</summary><div id="mix"></div></details>
@@ -388,8 +388,12 @@ function box(a,w,h,r){const t=new Float32Array(a.length),o=new Float32Array(a.le
   return o}
 
 /* One tone curve: exposure with a soft shoulder, contrast, then fade */
+/* contrast: an S-curve that keeps black and white in place. c from -1 to 1 */
+function conS(x,c){if(c<=0)return x+c*x*(1-x)*(2*x-1);const a=1+.45*c+.45*c*c,u=x**a;return u/(u+(1-x)**a)}
+/* how strongly lowering the highlights acts on a brightness: most on bright detail, little on true white, so snow and paper stay white */
+const hiW=y=>smooth(.4,.74,y)*(1-.75*smooth(.8,1,y));
 function curve(g,p){const o=new Float32Array(256),t=.35,m=Math.max(1,g),k=(m-t)/(1-t),c=p.con/100,z=p.fade/100*.14;
-  for(let i=0;i<256;i++){let v=s2l(i/255)*g;if(v>t&&m>1)v=t+(1-t)*(1-Math.max(0,1-(v-t)/(m-t))**k);let x=l2s(clamp(v,0,1));x+=c*x*(1-x)*(2*x-1);o[i]=(z+x*(1-z*1.25))*255}return o}
+  for(let i=0;i<256;i++){let v=s2l(i/255)*g;if(v>t&&m>1)v=t+(1-t)*(1-Math.max(0,1-(v-t)/(m-t))**k);let x=conS(l2s(clamp(v,0,1)),c);o[i]=(z+x*(1-z*1.25))*255}return o}
 function gains(p){const f=p.temp/100*.35,g=2**(-p.tint/100*.2),r=2**f,b=2**-f,n=.2126*r+.7152*g+.0722*b,e=2**p.ev;return[r/n*e,g/n*e,b/n*e]}
 let GR;function grainTile(){if(GR)return GR;GR=new Float32Array(65536);let s=1234567;const R=()=>{s=Math.imul(s^s>>>15,2246822519)+0x9E3779B9|0;return((s^s>>>13)>>>0)/4294967296};
   for(let i=0;i<65536;i++)GR[i]=(R()+R()+R()+R()-2)*1.73;return GR}
@@ -405,7 +409,7 @@ function develop(d,w,h,p,o){
     const r=Math.max(2,Math.round(Math.max(sw,sh)/28)),m=box(Y,sw,sh,r),mm=box(Y.map(v=>v*v),sw,sh,r);A=new Float32Array(Y.length);C=new Float32Array(Y.length);
     for(let i=0;i<Y.length;i++){const va=Math.max(0,mm[i]-m[i]*m[i]);A[i]=va/(va+.012);C[i]=m[i]*(1-A[i])}
     A=box(A,sw,sh,r);C=box(C,sw,sh,r).map(v=>v*255);
-    gain=new Float32Array(256);for(let i=0;i<256;i++){const b=i/255;gain[i]=2**(p.sh/100*.75*(1-smooth(.08,.6,b))+p.hi/100*.5*smooth(.45,.95,b))}
+    gain=new Float32Array(256);for(let i=0;i<256;i++){const b=i/255;gain[i]=2**(p.sh/100*.75*(1-smooth(.08,.6,b))+p.hi/100*(p.hi<0?.22*hiW(b):.5*smooth(.45,.95,b)))}
   }
   // Colour mixer: one saturation and one brightness value per degree of hue
   let hs=null,hl;for(let j=0;j<6;j++)if(p['cs'+j]||p['cl'+j]){hs=new Float32Array(361);hl=new Float32Array(361);break}
@@ -577,10 +581,10 @@ function rawTone(lin,w,h,fit,p,maps,r,flat,asp){
   const aw=asp||w*r.h/(h*r.w),an=4/(aw*aw+1),VT=new Float32Array(1026);for(let i=0;i<1026;i++)VT[i]=Math.exp(fit.V[0]*i/1024+fit.V[1]*(i/1024)**2);
   const out=new Uint8ClampedArray(w*h*4),G=flat?[1,1,1]:gains(p),M=fit.M.map((v,i)=>v*G[i/3|0]/65535),TN=8192,TX=flat?1:Math.min(1.2,fit.wp*1.6),T=new Float32Array(TN+1),c=p.con/100,z=p.fade/100*.14,ts=TN/Math.sqrt(TX);
   for(let i=0;i<=TN;i++){const v=(i/ts)**2;if(flat){T[i]=l2s(Math.min(1,v))*255;continue}const q=Math.sqrt(Math.min(1,v))*(CN-1),k=Math.min(CN-2,q|0);T[i]=(fit.f[k]+(fit.f[k+1]-fit.f[k])*(q-k))*255}
-  const T2=new Float32Array(2049);for(let i=0;i<=2048;i++){let x=i/2048;x+=c*x*(1-x)*(2*x-1);T2[i]=(z+x*(1-z*1.25))*255}const D=fit.D,ds=(DN-1.001)/255,D1=DN*3,D2=DN*DN*3;
+  const T2=new Float32Array(2049);for(let i=0;i<=2048;i++){let x=conS(i/2048,c);T2[i]=(z+x*(1-z*1.25))*255}const D=fit.D,ds=(DN-1.001)/255,D1=DN*3,D2=DN*DN*3;
   const cl=flat?0:(p.clar||0)/100,local=!flat&&(p.hi||p.sh||cl);let gt;const L0=-16,LN=1024,LS=LN/18;
   if(local){gt=new Float32Array(LN+1);const hi=p.hi/100,sh=p.sh/100,bw=Math.log2(fit.wp);for(let i=0;i<=LN;i++){const b=L0+i/LS,v=2**b,y=fit.f[Math.round(Math.sqrt(Math.min(1,v))*(CN-1))];
-      gt[i]=sh*(sh>0?1.55:1.3)*(1-smooth(.04,.55,y))*(sh>0?smooth(-13,-8.5,b)*.6+.4:1)+hi*((hi<0?.8:.5)*smooth(.45,.98,y)+(hi<0?.72:.2)*Math.max(0,b-bw+.25))}}
+      gt[i]=sh*(sh>0?1.55:1.3)*(1-smooth(.04,.55,y))*(sh>0?smooth(-13,-8.5,b)*.6+.4:1)+hi*((hi<0?.62*hiW(y):.5*smooth(.45,.98,y))+(hi<0?.92:.2)*Math.max(0,b-bw+.25))}}
   const nf=flat?0:(fit.nf||0)*1.6*2**p.ev,s0=(fit.sat||1)*65535*.93,s1=1/((fit.sat||1)*65535*.09);
   const ra=local?new Float32Array(maps.w):0,rc=local?new Float32Array(maps.w):0;
   for(let y=0,i=0,o=0;y<h;y++){
@@ -702,11 +706,11 @@ b_sepia:['Warm sepia',{bw:1,con:8,fade:30,sR:34,sG:10,sB:-20,hR:20,hG:3,hB:-34,v
 const MAIN=['natural','vivid','warm','cool','portrait','w_airy','l_crisp','film','mono'],CATS=['Popular looks','Essentials',...new Set(Object.values(LOOKS).map(l=>l[2]).filter(Boolean)),'My looks'];let cat=CATS[0];
 $('l-cat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');$('l-cat').onchange=e=>{cat=e.target.value;drawLooks()};
 const BANDS=['Reds','Oranges, skin','Yellows','Greens','Blues','Purples'];
-const SL={ls:['Preset strength',0,100,1,100],ev:['Exposure',-3,3,.05],con:['Contrast',-60,60,1],hi:['Highlights',-100,100,1],sh:['Shadows',-100,100,1],clar:['Clarity',-100,100,1],haze:['Dehaze',-100,100,1],fade:['Fade',0,100,1],temp:['Warmth',-150,150,1],tint:['Tint',-150,150,1],sat:['Saturation',-100,100,1],vig:['Vignette (left is darker)',-100,100,1],vigs:['Vignette size',0,100,1,50],grain:['Grain',0,100,1],gsize:['Grain size',0,100,1,40],sharp:['Sharpening',0,100,1],nr:['Noise reduction',0,100,1],angle:['Straighten',-10,10,.1],zoom:['Crop in',1,3,.01,1]};
+const SL={ls:['Preset strength',0,100,1,100],ev:['Exposure',-3,3,.05],con:['Contrast',-100,100,1],hi:['Highlights',-100,100,1],sh:['Shadows',-100,100,1],clar:['Clarity',-100,100,1],haze:['Dehaze',-100,100,1],fade:['Fade',0,100,1],temp:['Warmth',-150,150,1],tint:['Tint',-150,150,1],sat:['Saturation',-100,100,1],vig:['Vignette (left is darker)',-100,100,1],vigs:['Vignette size',0,100,1,50],grain:['Grain',0,100,1],gsize:['Grain size',0,100,1,40],sharp:['Sharpening',0,100,1],nr:['Noise reduction',0,100,1],angle:['Straighten',-10,10,.1],zoom:['Crop in',1,3,.01,1]};
 BANDS.forEach((b,i)=>{SL['cs'+i]=['Saturation',-100,100,1];SL['cl'+i]=['Brightness',-100,100,1]});
 const GEO=['px','py','zoom','angle','rot','ratio','raw'],ZERO={ev:0,con:0,hi:0,sh:0,clar:0,haze:0,fade:0,temp:0,tint:0,sat:0,bw:0,vig:0,vigs:50,grain:0,gsize:40,sharp:0,nr:0,sR:0,sG:0,sB:0,hR:0,hG:0,hB:0};BANDS.forEach((b,i)=>{ZERO['cs'+i]=ZERO['cl'+i]=0});
-const TIP={ev:'Overall brightness, in stops.',temp:'Left is cooler and bluer, right is warmer.',hi:'Lower it to calm bright skies and white clothes.',sh:'Raise it to open up dark faces and corners.',clar:'Adds punch to texture. Below zero softens skin.',haze:'Cuts through mist and haze, or adds some.',fade:'Lifts the blacks for a faded print.',tint:'Left is greener, right is pinker.',vig:'Darkens or lightens the corners.',grain:'Film texture. It scales with the photo, so exports match the screen.',nr:'Smooths speckles from high ISO. Too much looks waxy.',ls:'How strongly the look is applied.'};
-const def=k=>SL[k]?.[4]??0,sld=k=>`<div class="sld"${TIP[k]?` title="${TIP[k]}"`:''}><label for="r-${k}">${SL[k][0]}</label><output id="o-${k}" for="r-${k}"></output><input type="range" id="r-${k}" min="${SL[k][1]}" max="${SL[k][2]}" step="${SL[k][3]}" value="${def(k)}"></div>`;
+const TIP={ev:'Overall brightness, in stops.',con:'Pushes lights and darks apart, or softens them.',temp:'Left is cooler and bluer, right is warmer.',hi:'Lower it to calm bright skies and white clothes.',sh:'Raise it to open up dark faces and corners.',clar:'Adds punch to texture. Below zero softens skin.',haze:'Cuts through mist and haze, or adds some.',fade:'Lifts the blacks for a faded print.',tint:'Left is greener, right is pinker.',vig:'Darkens or lightens the corners.',grain:'Film texture. It scales with the photo, so exports match the screen.',nr:'Smooths speckles from high ISO. Too much looks waxy.',ls:'How strongly the look is applied.'};
+const def=k=>SL[k]?.[4]??0,sld=k=>`<div class="sld"${TIP[k]?` title="${TIP[k]}"`:''}><label for="r-${k}">${SL[k][0]}</label><button id="o-${k}" class="rz" disabled></button><input type="range" id="r-${k}" min="${SL[k][1]}" max="${SL[k][2]}" step="${SL[k][3]}" value="${def(k)}"></div>`;
 $('mix').innerHTML=BANDS.map((b,i)=>`<h3 style="font-size:17px;margin:8px 0 4px">${b}</h3>${sld('cs'+i)}${sld('cl'+i)}`).join('');
 document.querySelectorAll('[data-s]').forEach(e=>e.innerHTML=e.dataset.s.split(' ').map(sld).join(''));
 
@@ -901,14 +905,14 @@ const say=(i,v)=>{const d=D(i);d.pick=v;delete d.nl},flip=(it,v=!it.pick)=>{mark
 const every=()=>view==='grid'&&!sel.size;
 const targets=()=>view==='face'&&fg?fg.m:view!=='grid'&&cur?[cur]:every()?(l=>l.length?l:live())(order().filter(i=>i.pick)):order().filter(i=>sel.has(i));
 const lead=()=>targets()[0]||null;let looksT=0;
-const HID=['con','clar','haze','fade','tint','sat','vig','grain','sharp','nr','wb','style','raw',...BANDS.flatMap((b,i)=>['cs'+i,'cl'+i])];
+const HID=['clar','haze','fade','tint','sat','vig','grain','sharp','nr','wb','style','raw',...BANDS.flatMap((b,i)=>['cs'+i,'cl'+i])];
 function common(k,l){if(every())return S.base[k]??def(k);const v=l.map(i=>adj(i)[k]??def(k));return v.every(x=>x===v[0])?v[0]:null}
 function panel(){
   const l=targets(),n=l.length,all=every();$('fs').disabled=!n;$('p-h').textContent=!n?'Edit photos':all?'Edit all photos':n===1?l[0].name:`Edit ${n} photos`;
   $('p-s').textContent=!n?'':all?'Changes apply to the whole shoot. Tick or open a photo to edit only that one.':n>1?'Each change applies to all of them.':'Only this photo changes.';
   $('mob').textContent=$('pan').classList.contains('up')?'Close panel':sel.size?`Edit ${sel.size}`:'Edit';$('d-crop').hidden=all;$('k-all').hidden=$('k-grp').hidden=n!==1||all;$('k-rst').textContent=all?'Reset shared edits':'Reset edits';if(!n){$('hist').hidden=true;$('a-say').textContent='';drawLooks();$('raw-say').textContent='';return}
   for(const k in SL){const r=$('r-'+k),v=common(k,l),s=SL[k][3];if(document.activeElement!==r||r.value!=v)r.value=v??l.reduce((a,i)=>a+(adj(i)[k]??def(k)),0)/n;
-    $('o-'+k).textContent=v===null?'Mixed':k==='zoom'?(+v).toFixed(2)+'×':(v>0&&SL[k][1]<0?'+':'')+(s<1?(+v).toFixed(s<.1?2:1):v)}
+    const o=$('o-'+k);o.textContent=v===null?'Mixed':k==='zoom'?(+v).toFixed(2)+'×':(v>0&&SL[k][1]<0?'+':'')+(s<1?(+v).toFixed(s<.1?2:1):v);o.disabled=v===def(k);o.setAttribute('aria-label',`${SL[k][0]} ${o.textContent}`+(o.disabled?'':', reset'))}
   const get=(k,d)=>all?S.base[k]??d:l.every(i=>(adj(i)[k]??d)===(adj(l[0])[k]??d))?adj(l[0])[k]??d:null,box=(e,v)=>{e.checked=!!v;e.indeterminate=v===null};
   $('e-ratio').value=String(common('ratio',l)??0);box($('a-wb'),get('wb',0));box($('a-au'),get('au',S.auto?1:0));$('a-style').value=get('style',S.style)??S.style;$('a-raw').value=String(get('raw','')??'');$('a-raw').disabled=!l.some(i=>i.raw);
   if(n===1&&!all){const a=autoOf(l[0],adj(l[0])),w={ev:'exposure',con:'contrast',hi:'highlights',sh:'shadows',temp:'warmth',tint:'tint'},t=Object.keys(w).filter(k=>a[k]).map(k=>`${w[k]} ${a[k]>0?'+':'−'}${Math.abs(a[k])}`);$('a-say').textContent=autoOn(adj(l[0]))||adj(l[0]).wb?(t.length?'Applied '+t.join(', ')+'. The sliders add to this.':'Nothing to correct here.'):'Off for this photo.'}
@@ -927,7 +931,7 @@ let tid=0;function changed(l){for(const i of l){node(i);later(i)}draw();panel();
 function edit(f,l,m=true){if(!l&&every()){if(m)mark();S.base={...S.base};f(S.base,null);for(const k of GEO)if(k!=='raw')delete S.base[k];return changed(live())}l=l||targets();if(!l.length)return;if(m)mark();for(const i of l){const d=D(i);d.adj={...d.adj};f(d.adj,i)}changed(l)}
 let sliding='';/* store a value only where it differs from the shared edits */
 const keep=(a,k,v,d)=>{v===(a===S.base?d:S.base[k]??d)?delete a[k]:a[k]=v},put=(k,v)=>edit(a=>keep(a,k,v,def(k)),undefined,false);
-for(const k in SL){const r=$('r-'+k);r.oninput=()=>{if(sliding!==k){mark();sliding=k}put(k,+r.value)};r.onchange=()=>sliding='';r.ondblclick=()=>{mark();put(k,def(k));panel()}}
+for(const k in SL){const r=$('r-'+k);r.oninput=()=>{if(sliding!==k){mark();sliding=k}put(k,+r.value)};r.onchange=()=>sliding='';r.ondblclick=$('o-'+k).onclick=()=>{mark();put(k,def(k));panel();r.focus({preventScroll:true})}}
 $('a-au').onchange=e=>edit(a=>keep(a,'au',e.target.checked?1:0,S.auto?1:0));$('a-style').onchange=e=>edit(a=>{keep(a,'style',e.target.value,S.style);keep(a,'au',1,S.auto?1:0)});$('a-wb').onchange=e=>edit(a=>keep(a,'wb',e.target.checked?1:0,0));
 $('a-raw').onchange=e=>{const v=e.target.value,l=targets();if(v==='1')l.forEach(i=>i.rawBad='');edit(a=>{v===''?(a!==S.base&&S.base.raw!==undefined?a.raw='':delete a.raw):a.raw=+v});if(view==='one'&&cur)rawView()};
 const meanT=(it,ev)=>{const p=params(it),c=curve(2**ev,p);let m=0;for(let i=0;i<256;i++)m+=it.light.H[i]*c[i];if(rawReady(it)){const X=rawTiny(it),q={...p,ev},d=rawTone(X.lin,X.w,X.h,it.rd.fit,q,rawMaps(X.lin,X.w,X.h,it.rd.fit,q),{x:0,y:0,w:1,h:1});m=0;for(let i=0;i<d.length;i+=4)m+=.3*d[i]+.59*d[i+1]+.11*d[i+2];m/=d.length/4}return m};
@@ -988,9 +992,14 @@ const dropRaw=()=>{fullRaw=null;frOf=null};
 const flat=()=>order().filter(i=>shown(i)||i===cur);
 function head(){if(!cur)return;$('e-name').textContent=cur.name;$('e-pick').textContent=cur.pick?'Picked':'Pick';press('e-pick',cur.pick);$('e-stars').innerHTML=[1,2,3,4,5].map(n=>`<button class="${n<=star(cur)?'on':''}" aria-label="${n} star${n>1?'s':''}">★</button>`).join('');[...$('e-stars').children].forEach((b,i)=>b.onclick=()=>rate([cur],star(cur)===i+1?0:i+1));{const g=groups.find(g=>g.m.includes(cur));$('e-cmp').disabled=g.m.length<2;$('e-face').disabled=!hasFaces(g)}reel()}
 function reel(){const g=groups.find(g=>g.m.includes(cur));if(!g)return;$('reel').hidden=g.m.length<2;$('reel').replaceChildren(...g.m.map(i=>{const b=document.createElement('button'),c=document.createElement('canvas');b.className=i.pick?'':'no';b.setAttribute('aria-current',i===cur);b.setAttribute('aria-label',i.name);node(i);thumb(i);c.width=i.cv.width;c.height=i.cv.height;c.getContext('2d').drawImage(i.cv,0,0);b.append(c);b.onclick=()=>open(i);return b}))}
-function show(v){view=v;$('pan').scrollTop=0;$('onev').hidden=v!=='one';$('cmpv').hidden=v!=='cmp';$('facev').hidden=v!=='face';if(v!=='cmp'){cells.forEach(c=>c.free());cells=[]}if(v!=='one'){tok++;prev?.close?.();full?.close?.();prev=full=zoom=null;dropRaw();wb(false);press('e-100',0);$('stage').classList.remove('z')}}
-async function open(it){if(view!=='one')show('one');cur=it;const t=++tok;prev?.close?.();full?.close?.();prev=full=null;dropRaw();rawView();head();panel();draw();$('busy').textContent='Loading';$('busy').hidden=false;
-  try{const b=await small1(it);if(t!==tok)return b.close();prev=b;draw();if(zoom&&!full&&!useRaw(it)){const f=await bmp(it,1);if(t!==tok)return f.close();full=f;draw()}}catch{if(t===tok)$('busy').textContent='Could not load';return}
+function show(v){view=v;$('pan').scrollTop=0;$('onev').hidden=v!=='one';$('cmpv').hidden=v!=='cmp';$('facev').hidden=v!=='face';if(v!=='cmp'){cells.forEach(c=>c.free());cells=[]}if(v!=='one'){tok++;forget();full?.close?.();prev=full=zoom=null;dropRaw();wb(false);press('e-100',0);$('stage').classList.remove('z')}}
+/* screen-size copies of the open photo and its neighbours are kept ready, so stepping through a shoot does not wait */
+const soon=new Map();
+function getSmall(it){let p=soon.get(it);if(!p){p=small1(it);soon.set(it,p);p.catch(()=>soon.delete(it))}return p}
+function ahead(){const f=flat(),i=f.indexOf(cur),near=[f[i],f[i+1],f[i-1],f[i+2]].filter(Boolean);for(const[k,p]of[...soon])if(!near.includes(k)){soon.delete(k);p.then(b=>{if(b!==prev)b.close()},()=>{})}near.forEach(k=>getSmall(k).catch(()=>{}))}
+function forget(){for(const p of soon.values())p.then(b=>b.close(),()=>{});soon.clear()}
+async function open(it){if(view!=='one')show('one');cur=it;const t=++tok;full?.close?.();prev=full=null;dropRaw();rawView();head();panel();draw();$('busy').textContent='Loading';$('busy').hidden=soon.has(it);
+  try{const b=await getSmall(it);if(t!==tok)return;prev=b;draw();ahead();if(zoom&&!full&&!useRaw(it)){const f=await bmp(it,1);if(t!==tok)return f.close();full=f;draw()}}catch{if(t===tok)$('busy').textContent='Could not load';return}
   if(t===tok&&!(zoom&&useRaw(it)&&!fullRaw)&&!it.rawJob)$('busy').hidden=true}
 let fromF=false;const mayF=v=>{fromF=v;$('e-back').textContent=v?'Back to faces':'All photos'};
 function back(){if(view==='one'&&fromF){mayF(false);return faceView(fg)}const it=cur;show('grid');cur=null;paint();it?.el?.isConnected&&(it.el.scrollIntoView({block:'nearest'}),it.el.querySelector('.im').focus({preventScroll:true}))}
